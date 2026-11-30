@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from "next";
+import { Atkinson_Hyperlegible, Fraunces } from "next/font/google";
+import Link from "next/link";
+import messages from "@/messages/en.json";
+import "./globals.css";
+
+const atkinson = Atkinson_Hyperlegible({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-atkinson",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+
+export const metadata: Metadata = {
+  title: messages.app.name,
+  description: messages.app.tagline,
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf6ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1611" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${atkinson.variable} ${fraunces.variable}`}>
+      <body className="min-h-dvh">
+        <header className="border-b border-furrow/40">
+          <div className="mx-auto flex max-w-3xl items-center px-4 py-3 md:px-6">
+            <Link href="/" className="figures text-h2 font-semibold text-soil">
+              {messages.app.name}
+            </Link>
+          </div>
+        </header>
+        <main className="mx-auto max-w-3xl px-4 py-8 md:px-6">{children}</main>
+      </body>
+    </html>
+  );
+}
