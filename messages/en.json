@@ -40,5 +40,114 @@
     "ProposalCancelled": "This proposal was cancelled.",
     "PhoneAlreadyRegistered": "This phone number is already registered to another member.",
     "Unknown": "Something went wrong (code {code}). Try again, and if it keeps happening, tell the committee."
+  },
+  "nav": {
+    "overview": "Treasury",
+    "proposals": "Proposals",
+    "members": "Members",
+    "menu": "Main"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "networkError": "Can't reach the network. Check your connection and try again.",
+    "notConfigured": "This site is not connected to a treasury yet. Set NEXT_PUBLIC_TREASURY_ID.",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "previous": "Newer",
+    "next": "Older",
+    "page": "Page {page} of {pages}",
+    "copyShort": "Copy"
+  },
+  "kind": {
+    "payment": "Pay {amount} to {to}",
+    "addMember": "Add {member} as a member",
+    "removeMember": "Remove {member} from the co-op",
+    "changeConfig": "Change the voting rules",
+    "paymentEffect": "If this passes, the treasury pays {amount} to {to}.",
+    "addMemberEffect": "If this passes, {member} becomes a member and can vote on later proposals.",
+    "removeMemberEffect": "If this passes, {member} stops being a member and their SMS phone is unregistered.",
+    "changeConfigEffect": "If this passes, the new rules are: {rules}"
+  },
+  "rules": {
+    "thresholds": "Proposals need {quorum} of members to vote and {approval} of votes to be yes.",
+    "voting": "Voting lasts {voting}.",
+    "delay": "Payments go out {delay} after voting ends.",
+    "noDelay": "A passed proposal can be carried out as soon as voting ends.",
+    "smsOn": "Members can vote by SMS.",
+    "smsOff": "SMS voting is off."
+  },
+  "status": {
+    "Voting": "Voting",
+    "Passed": "Passed",
+    "Rejected": "Rejected",
+    "Expired": "Expired",
+    "Executed": "Carried out",
+    "Cancelled": "Cancelled"
+  },
+  "time": {
+    "votingEnds": "Voting ends in {left}",
+    "executableIn": "Can be carried out in {left}",
+    "executableFor": "Can be carried out for {left} more"
+  },
+  "overview": {
+    "title": "Treasury",
+    "balance": "In the treasury",
+    "members": "{count} members",
+    "member": "1 member",
+    "rules": "The rules",
+    "payments": "Recent payments",
+    "paymentsNone": "No payments in the last 7 days.",
+    "paymentsNote": "Payments from the last 7 days.",
+    "paymentLine": "{amount} to {to}",
+    "proposalLink": "Proposal {id}",
+    "openVoting": "{count} proposals open for voting",
+    "openVotingOne": "1 proposal open for voting",
+    "openVotingNone": "No proposals are open for voting.",
+    "seeProposals": "See proposals"
+  },
+  "proposals": {
+    "title": "Proposals",
+    "tabVoting": "Voting",
+    "tabPassed": "Passed",
+    "tabClosed": "Closed",
+    "none": "No proposals here yet.",
+    "number": "No. {id}",
+    "turnout": "{cast} of {eligible} voted",
+    "quorumMark": "Quorum: {needed} votes",
+    "yesNo": "{yes} yes, {no} no"
+  },
+  "proposal": {
+    "title": "Proposal {id}",
+    "back": "All proposals",
+    "descriptionMismatch": "This description does not match what was proposed, so it is not shown.",
+    "descriptionMissing": "The description for this proposal could not be loaded. The details below come straight from the treasury.",
+    "noStore": "No description store is configured (NEXT_PUBLIC_API_URL).",
+    "proposer": "Proposed by",
+    "created": "Created",
+    "votingEnds": "Voting ends",
+    "executableFrom": "Can be carried out from",
+    "expires": "Expires",
+    "tally": "Votes",
+    "turnoutLine": "Turnout: {cast} of {eligible} members ({pct}). Needs {quorum}.",
+    "approvalLine": "Yes: {yes} of {cast} votes ({pct}). Needs {approval}.",
+    "passesNow": "With the votes so far, this proposal passes.",
+    "failsNow": "With the votes so far, this proposal does not pass.",
+    "votes": "Who voted",
+    "votesNote": "Votes from the last 7 days.",
+    "votedYes": "Yes",
+    "votedNo": "No",
+    "viaSms": "Voted by SMS",
+    "notFound": "There is no proposal with this number."
+  },
+  "members": {
+    "title": "Members",
+    "search": "Search by address",
+    "dues": "Dues paid",
+    "sms": "SMS voting",
+    "smsYes": "Phone registered",
+    "smsNo": "No phone",
+    "count": "{shown} of {total} members",
+    "none": "No member matches that address."
   }
 }

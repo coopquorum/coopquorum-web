@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Fraunces } from "next/font/google";
 import Link from "next/link";
+import { TreasuryProvider } from "@/lib/treasury-context";
 import messages from "@/messages/en.json";
 import "./globals.css";
 
@@ -35,14 +36,30 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${atkinson.variable} ${fraunces.variable}`}>
       <body className="min-h-dvh">
-        <header className="border-b border-furrow/40">
-          <div className="mx-auto flex max-w-3xl items-center px-4 py-3 md:px-6">
-            <Link href="/" className="figures text-h2 font-semibold text-soil">
-              {messages.app.name}
-            </Link>
-          </div>
-        </header>
-        <main className="mx-auto max-w-3xl px-4 py-8 md:px-6">{children}</main>
+        <TreasuryProvider>
+          <header className="border-b border-furrow/40">
+            <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-6 px-4 py-2 md:px-6">
+              <Link href="/" className="figures flex min-h-11 items-center text-h2 font-semibold text-soil">
+                {messages.app.name}
+              </Link>
+              <nav aria-label={messages.nav.menu}>
+                <ul className="flex gap-4">
+                  <li>
+                    <Link href="/proposals" className="flex min-h-11 items-center underline-offset-4 hover:underline">
+                      {messages.nav.proposals}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/members" className="flex min-h-11 items-center underline-offset-4 hover:underline">
+                      {messages.nav.members}
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </header>
+          <main className="mx-auto max-w-3xl px-4 py-8 md:px-6">{children}</main>
+        </TreasuryProvider>
       </body>
     </html>
   );
