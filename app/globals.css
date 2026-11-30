@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Design tokens from docs/DESIGN.md. Components use these names only, never
+   literal colours. */
+:root {
+  --color-soil: #2b2118;
+  --color-millet: #faf6ee;
+  --color-husk: #f1eadc;
+  --color-furrow: #6b5e4e;
+  --color-field: #2f6b3b;
+  --color-clay: #a8471f;
+  --color-harvest: #8a6100;
+  --color-on-field: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-soil: #f3ede2;
+    --color-millet: #1a1611;
+    --color-husk: #25201a;
+    --color-furrow: #a99c89;
+    --color-field: #6dba7a;
+    --color-clay: #e58a63;
+    --color-harvest: #e0a526;
+    --color-on-field: #1a1611;
+  }
+}
+
+@theme inline {
+  --color-soil: var(--color-soil);
+  --color-millet: var(--color-millet);
+  --color-husk: var(--color-husk);
+  --color-furrow: var(--color-furrow);
+  --color-field: var(--color-field);
+  --color-clay: var(--color-clay);
+  --color-harvest: var(--color-harvest);
+  --color-on-field: var(--color-on-field);
+
+  --font-body: var(--font-atkinson), system-ui, sans-serif;
+  --font-figure: var(--font-fraunces), Georgia, serif;
+
+  --text-figure: 2.5rem;
+  --text-figure--line-height: 1.1;
+  --text-h1: 1.75rem;
+  --text-h1--line-height: 1.2;
+  --text-h2: 1.25rem;
+  --text-h2--line-height: 1.3;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.4;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+}
+
+html {
+  background: var(--color-millet);
+  color: var(--color-soil);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.figures {
+  font-family: var(--font-figure);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
