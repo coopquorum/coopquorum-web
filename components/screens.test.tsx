@@ -5,15 +5,33 @@ import { MemberList } from "@/components/MemberList";
 import { ProposalDetail } from "@/components/ProposalDetail";
 import { ProposalList } from "@/components/ProposalList";
 import { canonicalJson } from "@/lib/descriptions";
+import { createMockPhoneHasher } from "@/lib/mock-services";
 import { MOCK_MEMBERS, createMockTreasuryApi } from "@/lib/mock-treasury";
+import { httpDescriptionStore } from "@/lib/services";
 import type { TreasuryApi } from "@/lib/stellar";
 import { StaticTreasuryProvider } from "@/lib/treasury-context";
+import { StaticWalletProvider } from "@/lib/wallet";
 
 const NOW = 1_800_000_000n;
 let api: TreasuryApi;
 
 function show(ui: React.ReactNode) {
-  return render(<StaticTreasuryProvider api={api}>{ui}</StaticTreasuryProvider>);
+  const services = { api, store: httpDescriptionStore("https://bot.example.org"), phone: createMockPhoneHasher() };
+  const noWallet = {
+    address: null,
+    connecting: false,
+    error: null,
+    connect: async () => undefined,
+    mockAccounts: null,
+    connectAs: () => undefined,
+    disconnect: () => undefined,
+    signer: null,
+  };
+  return render(
+    <StaticTreasuryProvider services={services}>
+      <StaticWalletProvider value={noWallet}>{ui}</StaticWalletProvider>
+    </StaticTreasuryProvider>,
+  );
 }
 
 beforeEach(() => {

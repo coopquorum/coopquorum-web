@@ -45,7 +45,8 @@
     "overview": "Treasury",
     "proposals": "Proposals",
     "members": "Members",
-    "menu": "Main"
+    "menu": "Main",
+    "onboarding": "SMS sign-up"
   },
   "common": {
     "loading": "Loading…",
@@ -149,5 +150,90 @@
     "smsNo": "No phone",
     "count": "{shown} of {total} members",
     "none": "No member matches that address."
+  },
+  "wallet": {
+    "connect": "Connect wallet",
+    "connecting": "Connecting…",
+    "disconnect": "Disconnect",
+    "connectedAs": "Connected as {address}",
+    "failed": "The wallet did not connect. Open your wallet app and try again.",
+    "mockTitle": "Test accounts",
+    "mockHint": "This is a test build. Pick an account to act as.",
+    "mockMember": "Member {n}",
+    "mockOutsider": "Not a member",
+    "needed": "Connect your wallet to do this.",
+    "notMember": "This wallet is not a member of the co-op."
+  },
+  "tx": {
+    "pending": "Waiting for your wallet and the network…",
+    "done": "Done. It is recorded on the treasury.",
+    "rejected": "The wallet did not sign. Nothing was sent."
+  },
+  "dues": {
+    "title": "Your dues",
+    "paid": "You have paid {amount} in dues.",
+    "amount": "Amount ({code})",
+    "pay": "Pay {amount}",
+    "payEmpty": "Pay dues",
+    "invalid": "Enter an amount like 25 or 12.5, with at most {decimals} decimals."
+  },
+  "actions": {
+    "title": "Your vote",
+    "voteYes": "Vote yes",
+    "voteNo": "Vote no",
+    "voted": "You have voted on this proposal.",
+    "cancel": "Cancel this proposal",
+    "execute": "Carry out this proposal",
+    "executePayment": "Pay {amount} to {to}",
+    "notYet": "It can be carried out in {left}.",
+    "confirmCancel": "Cancel proposal {id}? This cannot be undone."
+  },
+  "create": {
+    "title": "New proposal",
+    "link": "New proposal",
+    "kind": "What should the co-op do?",
+    "kindPayment": "Pay someone",
+    "kindAdd": "Add a member",
+    "kindRemove": "Remove a member",
+    "kindRules": "Change the rules",
+    "recipient": "Recipient address (G…)",
+    "amount": "Amount ({code})",
+    "member": "Member address (G…)",
+    "quorum": "Quorum: share of members who must vote (%)",
+    "approval": "Approval: share of votes that must be yes (%)",
+    "votingHours": "Voting period (hours)",
+    "delayHours": "Wait after voting before carrying out (hours)",
+    "relay": "SMS relay address (G…), or empty to turn SMS voting off",
+    "titleLabel": "Title",
+    "body": "Description: why, who, what it costs",
+    "review": "Review",
+    "edit": "Edit",
+    "reviewTitle": "Check before you sign",
+    "submit": "Sign and submit",
+    "saving": "Saving the description…",
+    "badAddress": "Enter a Stellar address: 56 characters starting with G or C.",
+    "badPercent": "Enter a percentage from 0.01 to 100, with at most 2 decimals.",
+    "badApproval": "Approval must be more than 50%.",
+    "badHours": "Enter a whole number of hours.",
+    "storeFailed": "The description could not be saved, so nothing was proposed. Try again."
+  },
+  "onboarding": {
+    "title": "Register a phone for SMS voting",
+    "lead": "For the committee at an onboarding day. The member signs with their own wallet; the phone number goes only to the co-op's SMS service, which turns it into a code.",
+    "code": "Onboarding code",
+    "codeHint": "Given to the committee. It stays in this page only and is forgotten when you close it.",
+    "phone": "Phone number, with country code",
+    "check": "Check number",
+    "confirm": "Ask the member: does their number end in {last4}?",
+    "register": "Register phone ending {last4}",
+    "registered": "Phone ending {last4} can now vote by SMS.",
+    "hasPhone": "This member already has a phone registered. Registering a new number replaces it.",
+    "unregister": "Unregister this member's phone",
+    "unregisterHint": "For a lost phone or a SIM swap.",
+    "unregistered": "The phone is unregistered. SMS votes from it are no longer accepted.",
+    "badCode": "That onboarding code is wrong.",
+    "badPhone": "Check the number: include the country code, for example +234 803 123 4567",
+    "rateLimited": "Too many numbers in a minute. Wait a moment and try again.",
+    "unavailable": "The SMS service can't be reached. Try again later."
   }
 }
