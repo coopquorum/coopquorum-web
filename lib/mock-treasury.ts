@@ -27,6 +27,25 @@ const HOUR = 3_600n;
 const DAY = 86_400n;
 const ZERO_HASH = "0".repeat(64);
 
+/** Descriptions of the seeded proposals, in id order, with their hashes. */
+export const MOCK_DESCRIPTIONS = [
+  {
+    hash: "8b3aaac3428b8ff1291a5d73e5bdb0cf33e367de05e5ffdacd9331a61fc378cf",
+    title: "Pay Kano Seeds for maize seed",
+    body: "400 XLM for 20 bags of certified maize seed, delivered before planting.",
+  },
+  {
+    hash: "555de5f6d20e27bb79524c41947e471437ba93bb4888bf53097892c7c3a01350",
+    title: "Hire a truck for the harvest",
+    body: "120 XLM to move the harvest from the farms to the market in Kano.",
+  },
+  {
+    hash: "eb6872d39b8a702dcf4af227ddd815238880ebe325a37640f5fac3f6c35ca923",
+    title: "Admit Kano Seeds as a member",
+    body: "They supply our seed and want to join the co-op and pay dues.",
+  },
+] as const;
+
 // Error codes from SPEC.md.
 const E = {
   NotMember: 2,
@@ -69,14 +88,21 @@ function fail(code: number): never {
 }
 
 export interface MockOptions {
-  /** Seconds since the epoch; defaults to the wall clock. */
+  /** Seconds since the epoch; defaults to the wall clock plus `advance()`. */
   now?: () => bigint;
   /** Milliseconds each write takes, to show pending states. */
   latencyMs?: number;
 }
 
-export function createMockTreasuryApi(opts: MockOptions = {}): TreasuryApi {
-  const now = opts.now ?? (() => BigInt(Math.floor(Date.now() / 1000)));
+export type MockTreasuryApi = TreasuryApi & {
+  /** Moves the mock's clock forward, for tests of deadlines. */
+  advance(secs: bigint): void;
+};
+
+export function createMockTreasuryApi(opts: MockOptions = {}): MockTreasuryApi {
+  let offset = 0n;
+  const base = opts.now ?? (() => BigInt(Math.floor(Date.now() / 1000)));
+  const now = () => base() + offset;
   const t0 = now();
   const [a, b, c, d] = MOCK_MEMBERS;
   const config: TreasuryConfig = {
@@ -115,6 +141,7 @@ export function createMockTreasuryApi(opts: MockOptions = {}): TreasuryApi {
     proposals: [
       proposal({
         id: 0n,
+        descriptionHash: MOCK_DESCRIPTIONS[0].hash,
         proposer: a,
         kind: { type: "Payment", to: MOCK_SUPPLIER, amount: 400n * UNIT },
         createdAt: t0 - 5n * DAY,
@@ -124,6 +151,7 @@ export function createMockTreasuryApi(opts: MockOptions = {}): TreasuryApi {
       }),
       proposal({
         id: 1n,
+        descriptionHash: MOCK_DESCRIPTIONS[1].hash,
         proposer: b,
         kind: { type: "Payment", to: MOCK_SUPPLIER, amount: 120n * UNIT },
         createdAt: t0 - 2n * DAY - 2n * HOUR,
@@ -132,6 +160,7 @@ export function createMockTreasuryApi(opts: MockOptions = {}): TreasuryApi {
       }),
       proposal({
         id: 2n,
+        descriptionHash: MOCK_DESCRIPTIONS[2].hash,
         proposer: a,
         kind: { type: "AddMember", member: MOCK_SUPPLIER },
         createdAt: t0 - 6n * HOUR,
@@ -189,6 +218,9 @@ export function createMockTreasuryApi(opts: MockOptions = {}): TreasuryApi {
   }
 
   return {
+    advance: (secs) => {
+      offset += secs;
+    },
     balance: async () => s.balance,
     config: async () => ({ ...s.config }),
     members: async () => [...s.members],

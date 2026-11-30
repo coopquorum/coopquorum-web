@@ -105,6 +105,14 @@ export class StellarError extends Error {
   }
 }
 
+/** The wallet declined or failed to sign; nothing was sent. */
+export class WalletRejectedError extends StellarError {
+  readonly walletRejected = true;
+  constructor() {
+    super("The wallet did not sign.");
+  }
+}
+
 // ---- ScVal encoding (exported for tests) ----------------------------------
 
 const sym = (s: string) => xdr.ScVal.scvSymbol(s);
@@ -212,10 +220,15 @@ export function createTreasuryApi(config: AppConfig, server?: rpc.Server): Treas
         .setTimeout(120)
         .build();
       const prepared = await rpcServer.prepareTransaction(built);
-      const signedXdr = await signer.signTransaction(prepared.toXDR(), {
-        networkPassphrase: passphrase,
-        address: signer.address,
-      });
+      let signedXdr: string;
+      try {
+        signedXdr = await signer.signTransaction(prepared.toXDR(), {
+          networkPassphrase: passphrase,
+          address: signer.address,
+        });
+      } catch {
+        throw new WalletRejectedError();
+      }
       const signed = TransactionBuilder.fromXDR(signedXdr, passphrase);
       const sent = await rpcServer.sendTransaction(signed);
       if (sent.status === "ERROR") {

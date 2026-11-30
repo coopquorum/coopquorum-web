@@ -1,40 +1,69 @@
 "use client";
 
-// Gives client components the `TreasuryApi` for this deployment. With
-// NEXT_PUBLIC_TREASURY_MOCK=1 it is the in-memory mock (end-to-end tests,
-// offline development); otherwise Stellar RPC. Next.js inlines the flag at
-// build time, so a production build never loads the mock's chunk.
+// Gives client components the services for this deployment: the treasury API,
+// the description store and the phone hasher. With NEXT_PUBLIC_TREASURY_MOCK=1
+// all three are in memory (end-to-end tests, offline development); otherwise
+// they are Stellar RPC and the SMS bot. Next.js inlines the flag at build
+// time, so a production build never loads the mock chunks.
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { appConfig } from "./config";
+import type { DescriptionStore, PhoneHasher } from "./services";
 import type { TreasuryApi } from "./stellar";
 
+export interface Services {
+  api: TreasuryApi;
+  store: DescriptionStore;
+  phone: PhoneHasher;
+}
+
 interface TreasuryContextValue {
-  api: TreasuryApi | null;
+  services: Services | null;
   error: string | null;
 }
 
-const TreasuryContext = createContext<TreasuryContextValue>({ api: null, error: null });
+const TreasuryContext = createContext<TreasuryContextValue>({ services: null, error: null });
+
+declare global {
+  interface Window {
+    /** Present only in the mock build: lets end-to-end tests move time. */
+    __coopquorumMock?: { advance(secs: number): void };
+  }
+}
+
+async function createServices(): Promise<Services> {
+  if (process.env.NEXT_PUBLIC_TREASURY_MOCK === "1") {
+    const [{ createMockTreasuryApi, MOCK_DESCRIPTIONS }, { createMockDescriptionStore, createMockPhoneHasher }] =
+      await Promise.all([import("./mock-treasury"), import("./mock-services")]);
+    const api = createMockTreasuryApi({ latencyMs: 300 });
+    window.__coopquorumMock = { advance: (secs) => api.advance(BigInt(secs)) };
+    return {
+      api,
+      store: createMockDescriptionStore(MOCK_DESCRIPTIONS.map(({ title, body }) => ({ title, body }))),
+      phone: createMockPhoneHasher(),
+    };
+  }
+  const config = appConfig();
+  const [{ createTreasuryApi }, { httpDescriptionStore, httpPhoneHasher }] = await Promise.all([
+    import("./stellar"),
+    import("./services"),
+  ]);
+  return {
+    api: createTreasuryApi(config),
+    store: httpDescriptionStore(config.apiUrl),
+    phone: httpPhoneHasher(config.apiUrl),
+  };
+}
 
 export function TreasuryProvider({ children }: { children: React.ReactNode }) {
-  const [value, setValue] = useState<TreasuryContextValue>({ api: null, error: null });
+  const [value, setValue] = useState<TreasuryContextValue>({ services: null, error: null });
 
   useEffect(() => {
     let live = true;
-    (async (): Promise<TreasuryContextValue> => {
-      try {
-        if (process.env.NEXT_PUBLIC_TREASURY_MOCK === "1") {
-          const { createMockTreasuryApi } = await import("./mock-treasury");
-          return { api: createMockTreasuryApi({ latencyMs: 300 }), error: null };
-        }
-        const { createTreasuryApi } = await import("./stellar");
-        return { api: createTreasuryApi(appConfig()), error: null };
-      } catch (e) {
-        return { api: null, error: e instanceof Error ? e.message : String(e) };
-      }
-    })().then((v) => {
-      if (live) setValue(v);
-    });
+    createServices().then(
+      (services) => live && setValue({ services, error: null }),
+      (e: unknown) => live && setValue({ services: null, error: e instanceof Error ? e.message : String(e) }),
+    );
     return () => {
       live = false;
     };
@@ -43,18 +72,23 @@ export function TreasuryProvider({ children }: { children: React.ReactNode }) {
   return <TreasuryContext.Provider value={value}>{children}</TreasuryContext.Provider>;
 }
 
+/** Provides ready-made services: unit tests. */
+export function StaticTreasuryProvider({ services, children }: { services: Services; children: React.ReactNode }) {
+  return <TreasuryContext.Provider value={{ services, error: null }}>{children}</TreasuryContext.Provider>;
+}
+
 export function useTreasury(): TreasuryContextValue {
   return useContext(TreasuryContext);
 }
 
-/** Provides a ready-made API: unit tests and stories. */
-export function StaticTreasuryProvider({ api, children }: { api: TreasuryApi; children: React.ReactNode }) {
-  return <TreasuryContext.Provider value={{ api, error: null }}>{children}</TreasuryContext.Provider>;
+/** The services inside a `TreasuryGate`, where they are always ready. */
+export function useServices(): Services {
+  const { services } = useContext(TreasuryContext);
+  if (!services) throw new Error("useServices() must be used inside <TreasuryGate>.");
+  return services;
 }
 
-/** The API inside a `TreasuryGate`, where it is always ready. */
+/** The treasury API inside a `TreasuryGate`. */
 export function useApi(): TreasuryApi {
-  const { api } = useContext(TreasuryContext);
-  if (!api) throw new Error("useApi() must be used inside <TreasuryGate>.");
-  return api;
+  return useServices().api;
 }

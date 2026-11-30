@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Address } from "@/components/Address";
+import { DuesCard } from "@/components/DuesCard";
 import { LoadState } from "@/components/LoadState";
 import { Money } from "@/components/Money";
 import { idsNewestFirst, mapLimit } from "@/lib/pool";
@@ -46,6 +47,13 @@ export function Overview() {
                 {summary.data.members === 1 ? t.member : fill(t.members, { count: summary.data.members })}
               </p>
             </section>
+
+            <DuesCard
+              onPaid={() => {
+                summary.reload();
+                payments.reload();
+              }}
+            />
 
             <section className="rounded border border-furrow/40 p-4 md:p-6">
               <p className="font-bold">
