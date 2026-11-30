@@ -6,34 +6,36 @@ Last updated: 2026-11-30
 
 ## Status
 
-Current milestone: M0 done on branch `m0-bootstrap` (pull request to `main`).
-Local checks pass: lint, typecheck, 29 tests, production build, `npm audit` (0 high).
+M2 is in three pull requests. Parts 1 (data layer, #3) and 2 (read screens, #4) are merged. Part 3 (wallet write flows) is in progress on branch `m2-write-flows`.
 
-## Done in the last session
+## Done so far
 
-- `docs/SCREENS.md` completed (routes, screens, description store, all 24 error messages, formatting rules).
-- `docs/DESIGN.md`: palette with computed contrast, typefaces, type scale, tokens.
-- Next.js 16 skeleton, tokens in `app/globals.css`, `lib/format.ts`, `lib/config.ts`, `lib/contract-errors.ts`, `messages/en.json`, home page.
-- CI: lint, typecheck, test, build, npm audit, gitleaks. Actions pinned to SHAs.
+- `lib/stellar.ts` (`TreasuryApi`), `lib/treasury.ts` (decoders), `lib/descriptions.ts` (hash-checked store client), all checked against the testnet treasury `CD7Q44I7…SRLU`.
+- Screens: `/`, `/proposals`, `/proposals/[id]`, `/members`. In-memory mock treasury with `NEXT_PUBLIC_TREASURY_MOCK=1`.
+- 102 unit tests.
 
-## In progress
+## In progress (part 3)
 
-- Nothing.
+- `@creit.tech/stellar-wallets-kit` 2.8.0 and `@playwright/test` 1.65.1 are installed and pinned; nothing uses them yet.
+- To build: `lib/wallet.ts` (Wallets Kit; a mock wallet that picks a mock member in mock mode), connect button in the header, "Pay dues" card on `/`, `/proposals/new` (kind picker, description, review step), vote/cancel/execute on `/proposals/[id]`, `/onboarding` (onboarding code in memory only, calls the bot's `/v1/phone-hash`).
+- Playwright e2e per main flow against the mock build; mock needs a test hook to advance time for execute. Lighthouse numbers and screenshots in the PR.
 
 ## Next step
 
-M2: add `@stellar/stellar-sdk` and Stellar Wallets Kit in `lib/stellar.ts`, generate the treasury bindings from the deployed contract, then build the screens in `docs/SCREENS.md` in this order: proposal detail (vote), proposals list, create proposal, overview, members, onboarding. M2 also adds Playwright e2e tests and Lighthouse CI.
+Finish part 3, then the SMS bot M3 (it must add CORS for `WEB_ORIGIN` and host `/descriptions`).
 
 ## Open questions
 
-- Who hosts the description store (decide at M2; see `docs/DECISIONS.md`).
-- The phone-hash derivation: `coopquorum-sms-bot/docs/API.md` defines it, and `/onboarding` must match it exactly.
+- None blocking. The description store host is decided (the SMS bot; see `docs/DECISIONS.md`).
 
 ## Things that will bite you
 
 - `next build` needs the `NEXT_PUBLIC_*` variables: copy `.env.example` to `.env.local`.
 - Next.js inlines `process.env.NEXT_PUBLIC_X` only when written in full; keep the explicit list in `lib/config.ts`.
 - TypeScript is pinned to 6.0 and ESLint to 9 on purpose (see `docs/DECISIONS.md`).
+- Tests that touch the Stellar SDK need `// @vitest-environment node`: its `Uint8Array` checks fail across jsdom's realm.
+- `react-hooks` lint forbids synchronous `setState` in effects and non-literal dependency arrays; `lib/use-async.ts` keys each load by its inputs instead.
+- RPC `getEvents` scans 10,000 ledgers per request; history paging is in `lib/stellar.ts`.
 
 ## Do not change without asking
 
