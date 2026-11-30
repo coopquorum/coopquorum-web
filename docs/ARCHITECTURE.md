@@ -29,7 +29,10 @@ Filled in at M0 from `docs/SCREENS.md`: one row per module or contract, with its
 
 | Component | Path | Responsibility |
 | --- | --- | --- |
-| Pages | `app/` | One route per screen in `docs/SCREENS.md`. M0 has the home page; the treasury screens arrive at M2. |
+| Pages | `app/` | One route per screen in `docs/SCREENS.md`. Server components that render a `TreasuryGate` around client screens |
+| Screens | `components/` | `Overview`, `ProposalList`, `ProposalDetail`, `MemberList` and the shared `Money`, `Address`, `StatusTag`, `TurnoutBar` and `LoadState` |
+| Treasury context | `lib/treasury-context.tsx` | Picks the RPC `TreasuryApi`, or the in-memory mock (`lib/mock-treasury.ts`) when `NEXT_PUBLIC_TREASURY_MOCK=1` |
+| Text | `lib/present.ts` | Plain-language sentences for kinds, rules, statuses, deadlines and errors |
 | Design tokens | `app/globals.css` | The palette, type scale and radii from `docs/DESIGN.md`, as CSS variables and Tailwind theme values |
 | Configuration | `lib/config.ts` | Reads and validates the `NEXT_PUBLIC_*` settings |
 | Formatting | `lib/format.ts` | Money as `bigint`, parsing typed amounts, addresses, durations, basis points |
