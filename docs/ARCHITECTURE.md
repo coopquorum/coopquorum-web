@@ -35,7 +35,9 @@ Filled in at M0 from `docs/SCREENS.md`: one row per module or contract, with its
 | Formatting | `lib/format.ts` | Money as `bigint`, parsing typed amounts, addresses, durations, basis points |
 | Contract errors | `lib/contract-errors.ts` | Contract error code to plain-language message |
 | Messages | `messages/en.json` | Every user-facing string |
-| Network | `lib/stellar.ts` (M2) | The only module that talks to RPC and wallets |
+| Network | `lib/stellar.ts` | The only module that talks to Stellar RPC. Exposes `TreasuryApi` (views, writes and event history), so screens and e2e tests can use a mock |
+| Treasury types | `lib/treasury.ts` | The contract's types and strict decoders from `scValToNative` values; the pass rule and expiry, as in `SPEC.md` |
+| Descriptions | `lib/descriptions.ts` | Canonical JSON, sha256, and the description store client that refuses text whose hash differs |
 
 ## Data flow
 

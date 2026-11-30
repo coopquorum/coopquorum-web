@@ -2,6 +2,20 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-11-30: History comes from RPC events, within their retention
+
+- Status: accepted
+- Decision: "Recent payments" and "Voted by SMS" marks read `paid` and `voted` events straight from Stellar RPC, paging with its cursor. There is no indexer at M2.
+- Reason: RPC keeps about 7 days of events on testnet, which covers a voting period and the screens that need history now, with nothing extra to run or trust.
+- Consequences: Payments older than the retention window disappear from the overview, and a full scan takes about 12 requests (5 seconds on testnet). `votes(id, createdAt)` scans only from a proposal's creation. An indexer that stores events is a starter issue for when co-ops need full history.
+
+## 2026-11-30: The SMS bot hosts the description store
+
+- Status: accepted (supersedes the host question in "Description store contract" below)
+- Decision: `PUT/GET /descriptions/<hash>` is served by `coopquorum-sms-bot`, at `NEXT_PUBLIC_API_URL`.
+- Reason: The bot already runs PostgreSQL and needs the descriptions to reply to `LIST` over SMS. One service is less for a co-op to deploy than a separate store or an IPFS pinning account.
+- Consequences: The bot must allow the web origin through CORS (its `docs/API.md`). The browser still re-hashes every description, so the bot cannot change what a proposal says.
+
 ## 2026-11-30: Front-end stack pins
 
 - Status: accepted
