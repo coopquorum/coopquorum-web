@@ -20,7 +20,7 @@ Seeded from the CoopQuorum project plan on 2026-11-28 and completed at milestone
 | `NEXT_PUBLIC_TREASURY_ID` | The treasury contract id this deployment serves (`C...`) |
 | `NEXT_PUBLIC_ASSET_CODE` | Display code of the treasury asset, for example `XLM` or `USDC` |
 | `NEXT_PUBLIC_ASSET_DECIMALS` | Decimals of the asset, `7` for Stellar assets |
-| `NEXT_PUBLIC_API_URL` | Base URL of the description store (see below) |
+| `NEXT_PUBLIC_API_URL` | Base URL of the SMS bot's HTTP API, which hosts the description store (see below) and phone hashing for onboarding |
 
 One deployment serves one treasury. A co-operative that wants its own deployment sets these variables.
 
@@ -85,7 +85,8 @@ Used by the committee at an in-person onboarding day.
 
 1. The member connects their own wallet, or signs on the committee's device with their own key.
 2. The committee types the member's phone number in international format.
-3. The app computes the phone hash exactly as `coopquorum-sms-bot/docs/API.md` defines it and shows the last 4 digits for confirmation. The raw number is never stored, logged or sent anywhere except into the hash.
+3. The app sends the number to the SMS bot's `POST /v1/phone-hash` at `NEXT_PUBLIC_API_URL` (see `coopquorum-sms-bot/docs/API.md`) and shows the returned `last4` for the member to confirm out loud. The hash is keyed with a secret only the bot holds, so the browser cannot compute it. The bot needs the committee's onboarding token: the committee types it once when the screen opens, and the app keeps it in memory only, never in storage, a URL or a log. The raw number is sent only in that one request and is never stored or logged by the app.
+   - A `401` from the bot shows "That onboarding code is wrong" and asks for the code again. A `400 INVALID_PHONE` shows "Check the number: include the country code, for example +234 803 123 4567". A `429` shows "Too many numbers in a minute. Wait a moment and try again."
 4. The member signs `register_phone`. The screen then confirms: "Phone ending 4821 can now vote by SMS."
 5. An "Unregister" button calls `unregister_phone`, for a lost phone or a SIM swap.
 
