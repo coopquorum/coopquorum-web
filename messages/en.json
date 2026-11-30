@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "CoopQuorum",
+    "tagline": "Your co-op's shared purse. Every payment is voted on, and every vote is on record."
+  },
+  "home": {
+    "title": "The co-op treasury, in the open",
+    "lead": "Members pay dues into one shared account. Anyone can propose spending: seeds, tools, transport. Money only leaves when enough members have voted yes, and everyone can see where it went.",
+    "how": "How it works",
+    "step1": "Members pay dues into the treasury.",
+    "step2": "A member proposes a payment, a new member or a rule change.",
+    "step3": "Members vote here or by SMS: reply YES 12 or NO 12.",
+    "step4": "If enough members vote and most say yes, the payment goes straight to the supplier after a short wait.",
+    "network": "Network: {network}",
+    "status": "This site is being built in the open. The treasury screens arrive in the next milestone."
+  },
+  "errors": {
+    "InvalidConfig": "These rules are not allowed. Quorum must be 0.01–100%, approval more than 50%, voting 1 hour to 30 days, delay at most 7 days.",
+    "NotMember": "This wallet is not a member of the co-op.",
+    "InvalidAmount": "Enter an amount greater than zero.",
+    "TooManyOpenProposals": "You already have 3 proposals open for voting. Wait for one to close, or cancel one.",
+    "ProposalNotFound": "There is no proposal with this number.",
+    "VotingClosed": "Voting on this proposal has closed.",
+    "AlreadyVoted": "You have already voted on this proposal.",
+    "NotRelay": "Only the co-op's SMS relay can do this.",
+    "NotRegisteredForSms": "This member has no phone registered for SMS voting.",
+    "ReplayedNonce": "This SMS vote was already used.",
+    "NotPassed": "This proposal did not pass, so it cannot be carried out.",
+    "DelayNotElapsed": "This proposal passed. It can be carried out after the waiting period.",
+    "AlreadyExecuted": "This proposal has already been carried out.",
+    "InsufficientFunds": "The treasury does not have enough funds for this payment yet.",
+    "NotProposer": "Only the member who made this proposal can cancel it.",
+    "AlreadyMember": "This address is already a member.",
+    "TargetNotMember": "This address is not a member.",
+    "MemberLimitReached": "The co-op has reached the limit of 500 members.",
+    "LastMember": "The last member cannot be removed.",
+    "NotEligible": "You joined after this proposal was made, so you cannot vote on it.",
+    "VotingNotEnded": "Voting is still open. It can be carried out once voting ends.",
+    "ProposalExpired": "This proposal passed but was not carried out within 14 days, so it has expired.",
+    "ProposalCancelled": "This proposal was cancelled.",
+    "PhoneAlreadyRegistered": "This phone number is already registered to another member.",
+    "Unknown": "Something went wrong (code {code}). Try again, and if it keeps happening, tell the committee."
+  }
+}
