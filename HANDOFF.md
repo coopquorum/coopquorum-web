@@ -6,18 +6,20 @@ Last updated: 2026-12-01
 
 ## Status
 
-M2 is in three pull requests. Parts 1 (data layer, #3) and 2 (read screens, #4) are merged. Part 3 (wallet write flows) is built and tested on branch `m2-write-flows`; its pull request is the last step of M2.
+M2 is merged (#3, #4, #5). M4 (Wave-ready) is on branch `m4-wave-ready`: eight issues are open (#6 to #13), labelled `wave`, a complexity (trivial 100, medium 150, high 200) and `security` where they close a gap in the project threat model (`coopquorum-contracts/docs/THREAT_MODEL.md`).
 
-## Done so far
+## Done in the last session
 
-- Data layer and read screens (parts 1 and 2), checked against the testnet treasury `CD7Q44I7…SRLU`.
-- Part 3: `lib/wallet.tsx` (Wallets Kit, lazy-loaded; test accounts in the mock build), `lib/services.ts` (description store and phone hasher over HTTP to the SMS bot), `lib/use-tx.ts`, and the screens: pay dues on `/`, vote/cancel/execute on `/proposals/[id]`, `/proposals/new` with a review step, `/onboarding`.
-- 130 unit tests; 5 Playwright flows (`e2e/`) on phone and desktop against the mock build, which builds into `.next-e2e`. CI runs them and a first-load JS budget check.
-- Home keeps its size while loading (placeholders), which removed its layout shift.
+- Issues: SMS votes cast in a member's name (#6), rule changes shown as old and new values (#7), server-rendered public data for the Lighthouse budget (#8), Lighthouse CI (#9), axe checks in e2e (#10), CSV export (#11), French and locale loading (#12), paging the proposals list (#13).
+- README links the threat model.
+
+## In progress
+
+- Nothing uncommitted.
 
 ## Next step
 
-Open the part 3 pull request with Lighthouse numbers, merge it after green CI, then the SMS bot M3 (it must add CORS for `WEB_ORIGIN` and host `/descriptions`; until then the real build cannot store descriptions or hash phones, only the mock build can).
+Merge the M4 pull request. The known gap from M2 is #8: mobile Lighthouse performance is 45 to 84 against a budget of 90.
 
 ## Open questions
 
