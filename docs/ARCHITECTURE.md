@@ -30,8 +30,12 @@ Filled in at M0 from `docs/SCREENS.md`: one row per module or contract, with its
 | Component | Path | Responsibility |
 | --- | --- | --- |
 | Pages | `app/` | One route per screen in `docs/SCREENS.md`. Server components that render a `TreasuryGate` around client screens |
-| Screens | `components/` | `Overview`, `ProposalList`, `ProposalDetail`, `MemberList` and the shared `Money`, `Address`, `StatusTag`, `TurnoutBar` and `LoadState` |
-| Treasury context | `lib/treasury-context.tsx` | Picks the RPC `TreasuryApi`, or the in-memory mock (`lib/mock-treasury.ts`) when `NEXT_PUBLIC_TREASURY_MOCK=1` |
+| Screens | `components/` | `Overview`, `ProposalList`, `ProposalDetail`, `MemberList`, and the write screens `DuesCard`, `ProposalActions` (vote, cancel, execute), `CreateProposal` and `Onboarding`; shared `Money`, `Address`, `StatusTag`, `TurnoutBar`, `LoadState`, `TxStatus` and `WalletButton` |
+| Treasury context | `lib/treasury-context.tsx` | Builds the `Services` (`TreasuryApi`, description store, phone hasher): the real ones, or in-memory ones (`lib/mock-treasury.ts`, `lib/mock-services.ts`) when `NEXT_PUBLIC_TREASURY_MOCK=1` |
+| Wallet | `lib/wallet.tsx` | Stellar Wallets Kit, loaded only on "Connect wallet"; exposes the address and a `Signer`. The mock build offers test accounts instead |
+| Off-chain services | `lib/services.ts` | `DescriptionStore` and `PhoneHasher` interfaces with HTTP clients for the SMS bot (`/descriptions`, `/v1/phone-hash`) |
+| Writes | `lib/use-tx.ts` | Runs one signed write: waiting for the wallet, submitting, done or a plain-language error |
+| End-to-end tests | `e2e/`, `playwright.config.ts` | One test per main flow on the mock build, on a phone and a desktop viewport |
 | Text | `lib/present.ts` | Plain-language sentences for kinds, rules, statuses, deadlines and errors |
 | Design tokens | `app/globals.css` | The palette, type scale and radii from `docs/DESIGN.md`, as CSS variables and Tailwind theme values |
 | Configuration | `lib/config.ts` | Reads and validates the `NEXT_PUBLIC_*` settings |
@@ -49,7 +53,18 @@ Voting on a proposal (M2):
 1. The proposal page reads `proposal(id)`, `status(id)` and `has_voted` through `lib/stellar.ts`.
 2. It fetches the description from the store and checks its sha256 against `description_hash`.
 3. The member taps "Vote yes". `lib/stellar.ts` simulates `vote`, asks the wallet (through Stellar Wallets Kit) to sign, and submits.
-4. On failure, `lib/contract-errors.ts` turns the contract error code into a message from `messages/en.json`.
+4. On failure, `lib/contract-errors.ts` turns the contract error code into a message from `messages/en.json`. A wallet that refuses to sign is reported apart ("Nothing was sent").
+
+Creating a proposal:
+
+1. The member fills the form; the app checks addresses, amounts and percentages, then shows a review of exactly what will happen.
+2. On "Sign and submit" the app stores `{title, body}` in the description store and gets back its sha256.
+3. It calls `propose(proposer, kind, description_hash)`, and opens the new proposal's page.
+
+Registering a phone (onboarding day):
+
+1. A committee member types the onboarding code and the member's number. The app sends them to the SMS bot's `/v1/phone-hash` and gets back the hash and the last four digits. Neither the code nor the number is stored anywhere.
+2. The committee member confirms the last four digits with the member, then the member signs `register_phone` with their wallet.
 
 ## Trust boundaries
 
@@ -57,6 +72,8 @@ Voting on a proposal (M2):
 | --- | --- | --- |
 | User wallet to contract | signed invocation | `require_auth` on the acting address |
 | Browser to description store | description JSON | The app re-hashes what it gets back and refuses to show text whose sha256 differs from the on-chain `description_hash` |
+| Browser to SMS bot phone hashing | phone number, onboarding code | HTTPS; the bot checks the code and rate-limits. The app keeps both only in component memory |
+| Browser to wallet extension | unsigned transaction XDR | The wallet shows the call to the member, who approves or refuses it |
 | Browser bundle | `NEXT_PUBLIC_*` values | Public by design; no secret is ever put in them |
 
 ## State
@@ -65,14 +82,16 @@ Voting on a proposal (M2):
 | --- | --- | --- |
 | Treasury contract | all treasury state | members, through signed transactions |
 | Description store | proposal title and body, keyed by sha256 | anyone can add; content can't be changed without changing its hash |
-| Browser | nothing beyond the wallet kit's choice of wallet | the user |
+| Browser | `localStorage["coopquorum.wallet"]`: the chosen wallet id and public address, nothing else | the user (Disconnect clears it) |
 
 ## External dependencies
 
 | Dependency | Used for | What happens if it is down |
 | --- | --- | --- |
 | Stellar RPC (testnet) | reads, simulation, submission | Screens show "Can't reach the network" with a retry; nothing is cached as if it were fresh |
-| Description store | proposal text | The proposal shows its kind, amounts and tally without the text, plus a notice |
+| Description store | proposal text | The proposal shows its kind, amounts and tally without the text, plus a notice. Creating a proposal stops before signing ("couldn't save the description") |
+| SMS bot phone hashing | onboarding | The onboarding screen says the service is unavailable; nothing else is affected |
+| Wallet extension | signing | Writes can't be made; every read screen still works |
 | Google Fonts (build time only) | `next/font` downloads the two typefaces when the app is built | The build fails; at runtime the fonts are self-hosted, so there is no request |
 
 ## Deployment
