@@ -26,6 +26,14 @@ export function WalletButton() {
     );
   }
 
+  if (!w.ready) {
+    return (
+      <button type="button" disabled className="min-h-11 rounded bg-field px-3 font-bold text-on-field opacity-60">
+        {t.connect}
+      </button>
+    );
+  }
+
   if (w.mockAccounts) {
     return (
       <div className="relative">

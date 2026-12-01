@@ -18,6 +18,7 @@ let api: TreasuryApi;
 function show(ui: React.ReactNode) {
   const services = { api, store: httpDescriptionStore("https://bot.example.org"), phone: createMockPhoneHasher() };
   const noWallet = {
+    ready: true,
     address: null,
     connecting: false,
     error: null,

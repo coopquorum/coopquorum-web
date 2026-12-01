@@ -17,6 +17,7 @@ let api: MockTreasuryApi;
 
 function wallet(address: string | null, sign: (x: string) => Promise<string> = async (x) => x): WalletValue {
   return {
+    ready: true,
     address,
     connecting: false,
     error: null,

@@ -2,6 +2,13 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-11-30: Wallets through Stellar Wallets Kit, six browser wallets, zod pinned
+
+- Status: accepted
+- Decision: `@creit.tech/stellar-wallets-kit` 2.8.0, loaded only when someone taps "Connect wallet", with the Varial (Freighter), xBull, Albedo, LOBSTR, Rabet and Hana modules. Ledger, Trezor and WalletConnect are not enabled. `package.json` overrides `zod` to 4.6.7.
+- Reason: The architecture standard requires the kit. The kit depends on Reown AppKit and WalletConnect, which bring zod 3.x, and every zod below 4.6.6 has a high-severity memory-exhaustion advisory (no patched 3.x exists). The app never imports those modules (the production build contains no Reown or WalletConnect code), so forcing zod 4.6.7 removes the advisory without changing anything that runs.
+- Consequences: If WalletConnect or a hardware wallet is enabled later, test it with zod 4 first, or drop the override once the kit moves to a fixed zod. `npm audit --omit=dev --audit-level=high` passes; 19 low or moderate advisories remain in the same unused chain.
+
 ## 2026-11-30: History comes from RPC events, within their retention
 
 - Status: accepted
