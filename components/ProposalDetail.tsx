@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { Address } from "@/components/Address";
 import { LoadState } from "@/components/LoadState";
+import { ProposalActions } from "@/components/ProposalActions";
 import { StatusTag } from "@/components/StatusTag";
 import { TurnoutBar } from "@/components/TurnoutBar";
 import { appConfig } from "@/lib/config";
-import { DescriptionError, getDescription } from "@/lib/descriptions";
+import type { DescriptionError } from "@/lib/descriptions";
 import { formatBps } from "@/lib/format";
 import { fill, formatTimestamp, kindEffect, kindSummary, timeLine } from "@/lib/present";
-import { useApi } from "@/lib/treasury-context";
+import { useApi, useServices } from "@/lib/treasury-context";
 import { BPS, type Proposal, type ProposalStatus, expiresAt, meetsPassRule } from "@/lib/treasury";
 import { useAsync } from "@/lib/use-async";
 import messages from "@/messages/en.json";
@@ -34,21 +35,30 @@ export function ProposalDetail({ id }: { id: bigint }) {
 
   return (
     <LoadState loading={main.loading && !main.data} error={main.error} reload={main.reload}>
-      {main.data ? <Loaded id={id} {...main.data} /> : null}
+      {main.data ? <Loaded id={id} {...main.data} onChange={main.reload} /> : null}
     </LoadState>
   );
 }
 
-function Loaded({ id, p, status, now }: { id: bigint; p: Proposal; status: ProposalStatus; now: bigint }) {
-  const api = useApi();
-  const { assetCode: code, assetDecimals: decimals, apiUrl } = appConfig();
+function Loaded({
+  id,
+  p,
+  status,
+  now,
+  onChange,
+}: {
+  id: bigint;
+  p: Proposal;
+  status: ProposalStatus;
+  now: bigint;
+  onChange: () => void;
+}) {
+  const { api, store } = useServices();
+  const { assetCode: code, assetDecimals: decimals } = appConfig();
   const asset = { code, decimals };
 
-  const description = useAsync(async () => {
-    if (!apiUrl) throw new DescriptionError(t.noStore, "unavailable");
-    return getDescription(apiUrl, p.descriptionHash);
-  }, [p.descriptionHash, apiUrl]);
-  const votes = useAsync(async () => api.votes(id, p.createdAt), [api, id, p.createdAt]);
+  const description = useAsync(() => store.get(p.descriptionHash), [store, p.descriptionHash]);
+  const votes = useAsync(async () => api.votes(id, p.createdAt), [api, id, p.createdAt, p.yes, p.no]);
 
   const cast = p.yes + p.no;
   const when = timeLine(status, p, now, expiresAt(p));
@@ -89,6 +99,8 @@ function Loaded({ id, p, status, now }: { id: bigint; p: Proposal; status: Propo
           <p className={passes ? "text-field" : "text-clay"}>{passes ? t.passesNow : t.failsNow}</p>
         ) : null}
       </section>
+
+      <ProposalActions id={id} p={p} status={status} now={now} onChange={onChange} />
 
       <section>
         <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr] sm:items-center">
