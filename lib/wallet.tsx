@@ -16,6 +16,8 @@ import type { Signer } from "./stellar";
 const STORAGE_KEY = "coopquorum.wallet";
 
 export interface WalletValue {
+  /** False until the page is interactive (and, in the mock build, the test accounts are loaded). */
+  ready: boolean;
   address: string | null;
   connecting: boolean;
   error: string | null;
@@ -92,6 +94,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [mockAccounts, setMockAccounts] = useState<readonly string[] | null>(null);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     // Restore after hydration, so the server and first client render match.
@@ -100,6 +103,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     Promise.resolve().then(() => {
       if (!live) return;
       if (restored) setSaved(restored);
+      setMounted(true);
       if (MOCK) {
         void import("./mock-treasury").then((m) => live && setMockAccounts([...m.MOCK_MEMBERS, MOCK_OUTSIDER]));
       }
@@ -155,6 +159,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, [saved]);
 
   const value: WalletValue = {
+    ready: mounted && (!MOCK || mockAccounts !== null),
     address: saved?.address ?? null,
     connecting,
     error,
