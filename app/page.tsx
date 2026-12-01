@@ -9,7 +9,7 @@ export default function Home() {
   const { network } = appConfig();
   return (
     <article className="space-y-10">
-      <TreasuryGate>
+      <TreasuryGate placeholder={<Overview />}>
         <Overview />
       </TreasuryGate>
 

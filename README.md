@@ -7,7 +7,7 @@ CoopQuorum is a shared treasury for farmer and worker co-operatives. Members pay
 ## Status
 
 - **M0 (bootstrap):** done. App skeleton, design direction and tokens, the full screen spec, formatting and error-message modules with tests, and CI.
-- **M2 (web):** next. The full proposal lifecycle in the browser.
+- **M2 (web):** in review. The full proposal lifecycle in the browser: read screens, wallet connection, pay dues, create, vote, cancel and carry out proposals, and the SMS onboarding helper. Unit tests, plus Playwright end-to-end tests on a mock treasury.
 
 Unaudited. Testnet only.
 
@@ -23,6 +23,10 @@ flowchart LR
 | Path | What it is |
 | --- | --- |
 | `app/` | Pages (App Router) and the design tokens in `app/globals.css` |
+| `components/` | The screens: overview, proposals, proposal detail with vote/cancel/execute, new proposal, members, SMS onboarding |
+| `lib/stellar.ts` | The only module that talks to Stellar RPC |
+| `lib/wallet.tsx` | Wallet connection through Stellar Wallets Kit |
+| `e2e/` | Playwright tests of each main flow, on the mock build |
 | `lib/format.ts` | Money as `bigint`, amount parsing, addresses, durations, basis points |
 | `lib/config.ts` | Reads and validates the `NEXT_PUBLIC_*` settings |
 | `lib/contract-errors.ts` | Contract error codes to plain-language messages |
@@ -40,6 +44,12 @@ cp .env.example .env.local
 npm run dev          # http://localhost:3000
 ```
 
+To click through every flow without a wallet or network, run the mock build: an in-memory treasury with the contract's rules, test accounts in the "Connect wallet" menu, and the onboarding code `mock-onboarding-code`.
+
+```bash
+NEXT_PUBLIC_TREASURY_MOCK=1 npm run dev
+```
+
 The checks CI runs:
 
 ```bash
@@ -47,6 +57,9 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npm run budget       # with the build running: first-load JS per route under 200 KB gzip
+npx playwright install chromium   # once
+npm run e2e          # builds the mock app into .next-e2e and runs the flows
 ```
 
 ## Documents

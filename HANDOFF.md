@@ -2,38 +2,38 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 ## Status
 
-Current milestone: M0 done on branch `m0-bootstrap` (pull request to `main`).
-Local checks pass: lint, typecheck, 29 tests, production build, `npm audit` (0 high).
+M2 is in three pull requests. Parts 1 (data layer, #3) and 2 (read screens, #4) are merged. Part 3 (wallet write flows) is built and tested on branch `m2-write-flows`; its pull request is the last step of M2.
 
-## Done in the last session
+## Done so far
 
-- `docs/SCREENS.md` completed (routes, screens, description store, all 24 error messages, formatting rules).
-- `docs/DESIGN.md`: palette with computed contrast, typefaces, type scale, tokens.
-- Next.js 16 skeleton, tokens in `app/globals.css`, `lib/format.ts`, `lib/config.ts`, `lib/contract-errors.ts`, `messages/en.json`, home page.
-- CI: lint, typecheck, test, build, npm audit, gitleaks. Actions pinned to SHAs.
-
-## In progress
-
-- Nothing.
+- Data layer and read screens (parts 1 and 2), checked against the testnet treasury `CD7Q44I7…SRLU`.
+- Part 3: `lib/wallet.tsx` (Wallets Kit, lazy-loaded; test accounts in the mock build), `lib/services.ts` (description store and phone hasher over HTTP to the SMS bot), `lib/use-tx.ts`, and the screens: pay dues on `/`, vote/cancel/execute on `/proposals/[id]`, `/proposals/new` with a review step, `/onboarding`.
+- 130 unit tests; 5 Playwright flows (`e2e/`) on phone and desktop against the mock build, which builds into `.next-e2e`. CI runs them and a first-load JS budget check.
+- Home keeps its size while loading (placeholders), which removed its layout shift.
 
 ## Next step
 
-M2: add `@stellar/stellar-sdk` and Stellar Wallets Kit in `lib/stellar.ts`, generate the treasury bindings from the deployed contract, then build the screens in `docs/SCREENS.md` in this order: proposal detail (vote), proposals list, create proposal, overview, members, onboarding. M2 also adds Playwright e2e tests and Lighthouse CI.
+Open the part 3 pull request with Lighthouse numbers, merge it after green CI, then the SMS bot M3 (it must add CORS for `WEB_ORIGIN` and host `/descriptions`; until then the real build cannot store descriptions or hash phones, only the mock build can).
 
 ## Open questions
 
-- Who hosts the description store (decide at M2; see `docs/DECISIONS.md`).
-- The phone-hash derivation: `coopquorum-sms-bot/docs/API.md` defines it, and `/onboarding` must match it exactly.
+- None blocking. The description store host is decided (the SMS bot; see `docs/DECISIONS.md`).
 
 ## Things that will bite you
 
 - `next build` needs the `NEXT_PUBLIC_*` variables: copy `.env.example` to `.env.local`.
 - Next.js inlines `process.env.NEXT_PUBLIC_X` only when written in full; keep the explicit list in `lib/config.ts`.
 - TypeScript is pinned to 6.0 and ESLint to 9 on purpose (see `docs/DECISIONS.md`).
+- Tests that touch the Stellar SDK need `// @vitest-environment node`: its `Uint8Array` checks fail across jsdom's realm.
+- `react-hooks` lint forbids synchronous `setState` in effects and non-literal dependency arrays; `lib/use-async.ts` keys each load by its inputs instead.
+- RPC `getEvents` scans 10,000 ledgers per request; history paging is in `lib/stellar.ts`.
+- `package.json` overrides `zod` to 4.6.7 to clear high-severity advisories in the wallet kit's unused WalletConnect chain (`docs/DECISIONS.md`). Recheck if WalletConnect is ever enabled.
+- Mock state lives in the page: an e2e test must stay in one page load and move by links, not `page.goto`. `window.__coopquorumMock.advance(secs)` moves the mock clock.
+- Lighthouse on a slow machine (CPU benchmark under 1000) inflates blocking time two to three times; compare runs on the same machine only.
 
 ## Do not change without asking
 

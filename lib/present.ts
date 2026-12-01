@@ -124,7 +124,8 @@ export function formatTimestamp(secs: bigint, locale?: string): string {
 
 /** The message to show for a failed read or write. */
 export function errorText(error: unknown): string {
-  const code = (error as { contractCode?: unknown } | null)?.contractCode;
-  if (typeof code === "number") return errorMessage(code);
+  const e = error as { contractCode?: unknown; walletRejected?: unknown } | null;
+  if (typeof e?.contractCode === "number") return errorMessage(e.contractCode);
+  if (e?.walletRejected === true) return messages.tx.rejected;
   return messages.common.networkError;
 }
