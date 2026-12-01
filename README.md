@@ -71,6 +71,7 @@ npm run e2e          # builds the mock app into .next-e2e and runs the flows
 | [`docs/PRD.md`](docs/PRD.md) | What the product must do and for whom |
 | [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) | Every repo, milestones, starter issues |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How this repo fits into CoopQuorum |
+| [Threat model](https://github.com/coopquorum/coopquorum-contracts/blob/main/docs/THREAT_MODEL.md) | What can go wrong with the money and the votes, and what limits it (one model for all CoopQuorum repos, kept in coopquorum-contracts) |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Dated decisions |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to pick an issue and open a pull request |
 | [`AGENTS.md`](AGENTS.md) | Rules for anyone, human or agent, changing this repo |
