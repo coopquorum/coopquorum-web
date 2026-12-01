@@ -14,3 +14,4 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 - M2: write flows: wallet connection through Stellar Wallets Kit (Freighter, xBull, Albedo, LOBSTR, Rabet, Hana), pay dues, create a proposal with a review step, vote, cancel with a confirm step, carry out a passed proposal, and the SMS onboarding helper. Wallet refusals, network failures and contract errors each get their own plain message.
 - M2: Playwright end-to-end tests of each main flow on the mock build, on phone and desktop; a first-load JavaScript budget check in CI.
 - M2: `lib/stellar.ts` (`TreasuryApi`: views, writes through the member's wallet, event history with cursor paging), `lib/treasury.ts` (strict decoders, pass rule, expiry) and `lib/descriptions.ts` (canonical JSON, sha256, a store client that refuses mismatched text), checked against the testnet treasury.
+- M4: eight Wave issues (#6 to #13) with complexity labels; the README links the project threat model.
