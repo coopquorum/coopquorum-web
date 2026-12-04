@@ -1,6 +1,7 @@
 {
   "name": "coopquorum-web",
   "version": "0.1.0",
+  "description": "Web app for CoopQuorum co-op treasuries on Stellar: balance, proposals, wallet voting, dues and SMS onboarding.",
   "private": true,
   "license": "Apache-2.0",
   "repository": {
