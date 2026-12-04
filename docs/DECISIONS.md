@@ -9,6 +9,13 @@ Architecture and product decisions for this repo, newest first. Add an entry whe
 - Reason: The architecture standard requires the kit. The kit depends on Reown AppKit and WalletConnect, which bring zod 3.x, and every zod below 4.6.6 has a high-severity memory-exhaustion advisory (no patched 3.x exists). The app never imports those modules (the production build contains no Reown or WalletConnect code), so forcing zod 4.6.7 removes the advisory without changing anything that runs.
 - Consequences: If WalletConnect or a hardware wallet is enabled later, test it with zod 4 first, or drop the override once the kit moves to a fixed zod. `npm audit --omit=dev --audit-level=high` passes; 19 low or moderate advisories remain in the same unused chain.
 
+## 2026-12-04: viem's ws pinned to 8.23.1
+
+- Status: accepted
+- Decision: `package.json` overrides `ws` to 8.23.1 inside `viem` only (`"overrides": { "viem": { "ws": "8.23.1" } }`).
+- Reason: GHSA-37g9-w4hg-h9qr (high: memory exhaustion through unbounded pong replies) affects `ws` 8.0.0 to 8.22.x, and `viem` 2.58.8 pins exactly 8.21.0. `viem` arrives through the same unused WalletConnect chain as the zod override above, so the app never runs it. The patch release is API-compatible. Every other copy of `ws` in the tree is already patched.
+- Consequences: Drop the override when the wallet kit's dependencies move to a `viem` that ships a patched `ws`. `npm audit --omit=dev --audit-level=high` passes again; low and moderate advisories remain in the unused chain.
+
 ## 2026-11-30: History comes from RPC events, within their retention
 
 - Status: accepted
