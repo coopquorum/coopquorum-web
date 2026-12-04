@@ -18,3 +18,7 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /blob-report/
+
+# Common build output and tool folders (readiness checklist)
+target/
+*.wasm
