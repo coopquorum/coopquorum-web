@@ -7,7 +7,8 @@ CoopQuorum is a shared treasury for farmer and worker co-operatives. Members pay
 ## Status
 
 - **M0 (bootstrap):** done. App skeleton, design direction and tokens, the full screen spec, formatting and error-message modules with tests, and CI.
-- **M2 (web):** in review. The full proposal lifecycle in the browser: read screens, wallet connection, pay dues, create, vote, cancel and carry out proposals, and the SMS onboarding helper. Unit tests, plus Playwright end-to-end tests on a mock treasury.
+- **M2 (web):** done. The full proposal lifecycle in the browser: read screens, wallet connection, pay dues, create, vote, cancel and carry out proposals, and the SMS onboarding helper. Unit tests, plus Playwright end-to-end tests on a mock treasury.
+- **M4 (Wave-ready):** done. Open Wave issues with complexity labels; the threat model is in coopquorum-contracts.
 
 Unaudited. Testnet only.
 
