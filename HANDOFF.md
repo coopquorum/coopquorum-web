@@ -2,11 +2,11 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-12-01
+Last updated: 2026-12-04
 
 ## Status
 
-M2 is merged (#3, #4, #5). M4 (Wave-ready) is on branch `m4-wave-ready`: eight issues are open (#6 to #13), labelled `wave`, a complexity (trivial 100, medium 150, high 200) and `security` where they close a gap in the project threat model (`coopquorum-contracts/docs/THREAT_MODEL.md`).
+M0 to M4 are merged across the CoopQuorum repos: the roadmap in `docs/PROJECT_PLAN.md` is complete on testnet. This repo has 15 open Wave issues (#6 to #13 and #15 to #21), each labelled `wave` and a complexity (trivial 100, medium 150, high 200); about 40% are 100-point issues for newcomers.
 
 ## Done in the last session
 
@@ -19,7 +19,7 @@ M2 is merged (#3, #4, #5). M4 (Wave-ready) is on branch `m4-wave-ready`: eight i
 
 ## Next step
 
-Merge the M4 pull request. The known gap from M2 is #8: mobile Lighthouse performance is 45 to 84 against a budget of 90.
+The organization owner applies to Drips Wave (`docs/standards/05-waves-and-issues.md`, "Before applying"). Then deploy the web app to Vercel on testnet (needs `vercel login` with the CoopQuorum account) and host the SMS bot with Postgres (see sms-bot #19, the deploy guide). During a Wave: assign issues, review within 24 hours, merge on green CI.
 
 ## Open questions
 
