@@ -15,3 +15,7 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 - M2: Playwright end-to-end tests of each main flow on the mock build, on phone and desktop; a first-load JavaScript budget check in CI.
 - M2: `lib/stellar.ts` (`TreasuryApi`: views, writes through the member's wallet, event history with cursor paging), `lib/treasury.ts` (strict decoders, pass rule, expiry) and `lib/descriptions.ts` (canonical JSON, sha256, a store client that refuses mismatched text), checked against the testnet treasury.
 - M4: eight Wave issues (#6 to #13) with complexity labels; the README links the project threat model.
+
+### Security
+
+- Pinned `ws` 8.23.1 inside `viem` for GHSA-37g9-w4hg-h9qr (high), reached only through the unused WalletConnect chain.
