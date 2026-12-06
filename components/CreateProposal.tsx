@@ -9,6 +9,7 @@ import { appConfig } from "@/lib/config";
 import { BODY_MAX, TITLE_MAX } from "@/lib/descriptions";
 import { AmountInputError, formatAmount, parseAmount } from "@/lib/format";
 import { fill, kindEffect } from "@/lib/present";
+import { proposalHref } from "@/lib/routes";
 import { useServices } from "@/lib/treasury-context";
 import type { ProposalKind, TreasuryConfig } from "@/lib/treasury";
 import { useAsync } from "@/lib/use-async";
@@ -188,7 +189,7 @@ export function CreateProposal() {
                         }
                         setSaving(false);
                         const id = await tx.run(() => api.propose(signer, review, hash));
-                        if (id !== undefined) router.push(`/proposals/${id}`);
+                        if (id !== undefined) router.push(proposalHref(id));
                       }}
                     >
                       {saving ? t.saving : t.submit}

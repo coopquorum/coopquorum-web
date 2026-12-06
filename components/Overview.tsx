@@ -7,6 +7,7 @@ import { LoadState } from "@/components/LoadState";
 import { Money } from "@/components/Money";
 import { idsNewestFirst, mapLimit } from "@/lib/pool";
 import { fill, rulesSentence } from "@/lib/present";
+import { proposalHref } from "@/lib/routes";
 import { useTreasury } from "@/lib/treasury-context";
 import { useAsync } from "@/lib/use-async";
 import messages from "@/messages/en.json";
@@ -117,7 +118,7 @@ export function Overview() {
                       <Money units={p.amount} className="font-semibold" /> → <Address value={p.to} />
                     </span>
                     <span className="text-small text-furrow">
-                      <Link href={`/proposals/${p.id}`} className="underline">
+                      <Link href={proposalHref(p.id)} className="underline">
                         {fill(t.proposalLink, { id: `${p.id}` })}
                       </Link>{" "}
                       · {p.closedAt.toLocaleDateString()}

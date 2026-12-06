@@ -89,7 +89,7 @@ describe("ProposalList", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Closed (1)" }));
     const row = (await screen.findByText("Pay 400 XLM to GC7R…Y7IG")).closest("a")!;
     expect(within(row).getByText("Carried out")).toBeTruthy();
-    expect(row.getAttribute("href")).toBe("/proposals/0");
+    expect(row.getAttribute("href")).toBe("/proposal?id=0");
   });
 });
 

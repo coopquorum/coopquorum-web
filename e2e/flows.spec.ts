@@ -93,7 +93,7 @@ test("a member proposes a payment, members vote, and it is carried out", async (
 });
 
 test("the proposer cancels a proposal; a non-member cannot vote or propose", async ({ page }) => {
-  await page.goto("/proposals/2");
+  await page.goto("/proposal?id=2");
   await connectAs(page, "Not a member");
   await expect(page.getByText("This wallet is not a member of the co-op.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Vote yes" })).toHaveCount(0);

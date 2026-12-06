@@ -8,6 +8,7 @@ import { TurnoutBar } from "@/components/TurnoutBar";
 import { appConfig } from "@/lib/config";
 import { idsNewestFirst, mapLimit } from "@/lib/pool";
 import { type StatusTab, fill, kindSummary, statusTab, timeLine } from "@/lib/present";
+import { proposalHref } from "@/lib/routes";
 import { useApi } from "@/lib/treasury-context";
 import { expiresAt } from "@/lib/treasury";
 import { useAsync } from "@/lib/use-async";
@@ -80,7 +81,7 @@ export function ProposalList() {
             return (
               <li key={`${id}`}>
                 <Link
-                  href={`/proposals/${id}`}
+                  href={proposalHref(id)}
                   className="block space-y-2 rounded border border-furrow/40 p-4 hover:border-soil"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">

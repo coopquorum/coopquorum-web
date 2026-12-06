@@ -146,7 +146,7 @@ describe("CreateProposal", () => {
       "If this passes, the treasury pays 75 XLM to GC7R…Y7IG.",
     );
     fireEvent.click(screen.getByRole("button", { name: "Sign and submit" }));
-    await vi.waitFor(() => expect(push).toHaveBeenCalledWith("/proposals/3"));
+    await vi.waitFor(() => expect(push).toHaveBeenCalledWith("/proposal?id=3"));
     const p = await api.proposal(3n);
     expect(p.kind).toEqual({ type: "Payment", to: MOCK_SUPPLIER, amount: 750_000_000n });
   });

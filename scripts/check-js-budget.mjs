@@ -10,7 +10,7 @@ import { gzipSync } from "node:zlib";
 
 const BASE = process.argv[2] ?? "http://localhost:3000";
 const BUDGET_KB = 200;
-const ROUTES = ["/", "/proposals", "/proposals/0", "/proposals/new", "/members", "/onboarding"];
+const ROUTES = ["/", "/proposals", "/proposal?id=0", "/proposals/new", "/members", "/onboarding"];
 
 const cache = new Map();
 async function gzSize(src) {

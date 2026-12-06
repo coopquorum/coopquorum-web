@@ -31,7 +31,7 @@ One deployment serves one treasury. A co-operative that wants its own deployment
 | `/` | Treasury overview | No (the dues card needs one) |
 | `/proposals` | Proposals list | No |
 | `/proposals/new` | Create proposal | Yes, a member's |
-| `/proposals/[id]` | Proposal detail | Only to vote, cancel or execute |
+| `/proposal?id=N` | Proposal detail | Only to vote, cancel or execute |
 | `/members` | Members | No |
 | `/onboarding` | SMS registration helper | Yes, the member's |
 
@@ -63,7 +63,7 @@ The one job of the app's main screen is to show how much the co-op has and where
 - A review step before signing that shows exactly what will happen, for example: "If this passes, the treasury pays 120 XLM to G...ABCD."
 - After signing, the screen goes to the new proposal's page.
 
-### `/proposals/[id]`: Proposal detail
+### `/proposal?id=N`: Proposal detail
 
 - Title and description, fetched from the description store and checked against `description_hash`. On a mismatch the screen shows "This description does not match what was proposed" and does not render the text.
 - Kind summary, proposer, created, voting ends, executable from, and expires.
