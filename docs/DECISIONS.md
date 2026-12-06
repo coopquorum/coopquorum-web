@@ -2,6 +2,15 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-06: Host the web app on GitHub Pages
+
+- Status: accepted (organization owner)
+- Context: The launch checklist (`docs/standards/11-wave-launch.md`, B4) names Vercel, which needs the owner to sign in to a separate account. Drips Wave does not require any particular host.
+- Options: Vercel; GitHub Pages; no live site.
+- Decision: GitHub Pages at https://coopquorum.github.io/coopquorum-web/, built by `.github/workflows/pages.yml` on every push to `main`.
+- Reason: No extra account, free, redeploys itself, and the app already talks to Soroban RPC from the browser. The only server-rendered page was `/proposals/[id]`; it is now `/proposal?id=N`.
+- Consequences: `NEXT_STATIC_EXPORT=1` and `NEXT_BASE_PATH` drive the export; `scripts/flatten-export-segments.mjs` works around Next 16 writing nested prefetch files. The site has no `NEXT_PUBLIC_API_URL` until the SMS bot is hosted, so descriptions and phone sign-up show their "unavailable" messages there.
+
 ## 2026-11-30: Wallets through Stellar Wallets Kit, six browser wallets, zod pinned
 
 - Status: accepted
