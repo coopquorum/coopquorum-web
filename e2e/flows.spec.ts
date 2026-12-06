@@ -66,7 +66,7 @@ test("a member proposes a payment, members vote, and it is carried out", async (
   await expect(page.getByTestId("review-effect")).toHaveText("If this passes, the treasury pays 200 XLM to GC7R…Y7IG.");
   await page.getByRole("button", { name: "Sign and submit" }).click();
 
-  await expect(page).toHaveURL(/\/proposals\/3$/);
+  await expect(page).toHaveURL(/\/proposal\?id=3$/);
   await expect(page.getByRole("heading", { level: 1, name: "Buy fertiliser" })).toBeVisible();
   await page.getByRole("button", { name: "Vote yes" }).click();
   await expect(page.getByText("You have voted on this proposal.")).toBeVisible();
