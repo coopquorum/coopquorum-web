@@ -1,0 +1,65 @@
+name: Pages
+
+# Publishes the web app as static files to GitHub Pages:
+# https://coopquorum.github.io/coopquorum-web/
+# Every value below is public (it is built into the browser bundle).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build static site
+        env:
+          NEXT_STATIC_EXPORT: "1"
+          NEXT_BASE_PATH: /coopquorum-web
+          NEXT_PUBLIC_STELLAR_NETWORK: testnet
+          NEXT_PUBLIC_STELLAR_RPC_URL: https://soroban-testnet.stellar.org
+          NEXT_PUBLIC_STELLAR_NETWORK_PASSPHRASE: "Test SDF Network ; September 2015"
+          # The demo treasury (coopquorum-contracts/docs/TESTNET.md).
+          NEXT_PUBLIC_TREASURY_ID: CD7Q44I7BD4OEF3VL5HI23CD4V54VBESI6Y5FZZ6DRU7QGJ4IPGVSRLU
+          NEXT_PUBLIC_ASSET_CODE: XLM
+          NEXT_PUBLIC_ASSET_DECIMALS: "7"
+          # No public SMS bot yet, so descriptions and phone sign-up are off.
+          NEXT_PUBLIC_API_URL: ""
+        run: |
+          npm run build
+          node scripts/flatten-export-segments.mjs out
+          touch out/.nojekyll
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
