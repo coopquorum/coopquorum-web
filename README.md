@@ -2,6 +2,8 @@
 
 Part of **CoopQuorum**. Web front end (Next.js, TypeScript).
 
+**Try it:** https://coopquorum.github.io/coopquorum-web/ (Stellar testnet, demo treasury). Proposal descriptions and SMS sign-up need the SMS bot's API, which is not hosted yet; everything else reads and writes the live contract.
+
 CoopQuorum is a shared treasury for farmer and worker co-operatives. Members pay dues into it and propose spending (seeds, equipment, transport). They vote one member, one vote, and the treasury pays out only when a proposal passes quorum. This app is where members with a smartphone see the balance, read proposals, vote, and where the committee registers members' phones for SMS voting.
 
 ## Status
