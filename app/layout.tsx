@@ -51,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <Link href="/" className="figures flex min-h-11 items-center text-h2 font-semibold text-soil">
                   {messages.app.name}
                 </Link>
-                <nav aria-label={messages.nav.menu}>
+                <nav aria-label={messages.nav.menu} className="order-last w-full md:order-none md:w-auto">
                   <ul className="flex gap-4">
                     <li>
                       <Link href="/proposals" className="flex min-h-11 items-center underline-offset-4 hover:underline">
