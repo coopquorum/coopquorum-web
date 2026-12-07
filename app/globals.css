@@ -57,6 +57,41 @@
 html {
   background: var(--color-millet);
   color: var(--color-soil);
+  /* Native controls, scrollbars and the caret follow the palette. */
+  color-scheme: light;
+  accent-color: var(--color-field);
+  caret-color: var(--color-field);
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-field) 28%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-field);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 body {
