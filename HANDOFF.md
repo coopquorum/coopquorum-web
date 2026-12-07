@@ -2,7 +2,7 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 ## Status
 
@@ -12,6 +12,7 @@ M0 to M4 are merged across the CoopQuorum repos: the roadmap in `docs/PROJECT_PL
 
 ## Done in the last session
 
+- 2026-12-07 design audit with the Impeccable, Unslop, Taste, Hallmark and Vercel Web Interface Guidelines skills (installed in `~/.claude/skills`). Kept the ledger-book look (refinement, not redesign). Fixed: skip link, palette focus ring and selection, `color-scheme` for dark mode, balanced headings and paragraphs, two-row phone header. The detector's only remaining note, the cream background, is the deliberate palette in `docs/DESIGN.md`.
 - Issues: SMS votes cast in a member's name (#6), rule changes shown as old and new values (#7), server-rendered public data for the Lighthouse budget (#8), Lighthouse CI (#9), axe checks in e2e (#10), CSV export (#11), French and locale loading (#12), paging the proposals list (#13).
 - README links the threat model.
 
