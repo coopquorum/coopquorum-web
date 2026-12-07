@@ -38,6 +38,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${atkinson.variable} ${fraunces.variable}`}>
       <body className="min-h-dvh">
+        <a
+          href="#main"
+          className="sr-only rounded bg-field px-4 py-2 font-bold text-on-field focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10"
+        >
+          {messages.nav.skip}
+        </a>
         <TreasuryProvider>
           <WalletProvider>
             <header className="border-b border-furrow/40">
@@ -67,7 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <WalletButton />
               </div>
             </header>
-            <main className="mx-auto max-w-3xl px-4 py-8 md:px-6">{children}</main>
+            <main id="main" className="mx-auto max-w-3xl scroll-mt-4 px-4 py-8 md:px-6">{children}</main>
           </WalletProvider>
         </TreasuryProvider>
       </body>

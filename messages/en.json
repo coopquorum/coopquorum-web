@@ -46,7 +46,8 @@
     "proposals": "Proposals",
     "members": "Members",
     "menu": "Main",
-    "onboarding": "SMS sign-up"
+    "onboarding": "SMS sign-up",
+    "skip": "Skip to content"
   },
   "common": {
     "loading": "Loading…",
