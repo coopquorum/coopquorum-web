@@ -2,6 +2,13 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-29: axios pinned to 1.23.0 and es-toolkit to 1.53.1
+
+- Status: accepted
+- Decision: `package.json` overrides `axios` to 1.23.0 and `es-toolkit` to 1.53.1.
+- Reason: Both had new high-severity advisories that failed the audit in CI. GHSA-6746-99mh-37fc affects `axios` below 1.21.0, and `@stellar/stellar-sdk` 17.4.0 pins exactly 1.20.0. GHSA-mc5p-3gj7-h877 affects `es-toolkit` below 1.53.1, which arrives only through the unused WalletConnect chain. `axios` does run in the app, so the override was checked against testnet RPC as well as the tests.
+- Consequences: Drop the `axios` override when the Stellar SDK ships a patched version, and the `es-toolkit` one when the wallet kit does.
+
 ## 2026-12-06: Host the web app on GitHub Pages
 
 - Status: accepted (organization owner)
