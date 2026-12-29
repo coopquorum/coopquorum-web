@@ -64,6 +64,12 @@ export function Overview() {
           ) : null}
         </LoadState>
         {!summary.data && !summary.error ? <Placeholder lines={["text-figure", ""]} /> : null}
+        <p className="flex flex-wrap items-center gap-x-2">
+          {messages.try.homeLead}
+          <Link href="/try" className="inline-flex min-h-11 items-center font-bold text-field underline">
+            {messages.try.homeLink}
+          </Link>
+        </p>
       </section>
 
       {ready ? (
