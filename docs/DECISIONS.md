@@ -2,6 +2,13 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-29: Visitors test the rules by simulation, on their own page
+
+- Status: accepted
+- Decision: `/try` simulates `execute` and `vote` against the live treasury from a throwaway account and shows the contract's own error. The tries are built from existing proposals.
+- Reason: A visitor without a wallet could read the treasury but not see its rules enforced. A simulation runs the real contract code, costs nothing and cannot change state. A separate page keeps the overview's one job, showing members the balance.
+- Consequences: The page depends on the treasury holding at least one proposal. A testnet reset needs a new demo treasury with a rejected and a carried-out proposal for all three tries to appear.
+
 ## 2026-12-06: Host the web app on GitHub Pages
 
 - Status: accepted (organization owner)
