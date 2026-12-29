@@ -2,8 +2,16 @@
 // from the query string so the site can be exported as static files (GitHub
 // Pages has no server to render /proposals/<id> for every id).
 
+import type { Network } from "./config";
+
 export function proposalHref(id: bigint | number | string): string {
   return `/proposal?id=${id}`;
+}
+
+/** The contract's page on stellar.expert, which covers testnet and mainnet only. */
+export function explorerHref(network: Network, contractId: string): string | undefined {
+  if (network === "futurenet") return undefined;
+  return `https://stellar.expert/explorer/${network === "mainnet" ? "public" : network}/contract/${contractId}`;
 }
 
 const U64_MAX = (1n << 64n) - 1n;
