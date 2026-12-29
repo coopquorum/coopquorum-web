@@ -4,6 +4,7 @@ import Home from "@/app/page";
 import { MemberList } from "@/components/MemberList";
 import { ProposalDetail } from "@/components/ProposalDetail";
 import { ProposalList } from "@/components/ProposalList";
+import { TryRules } from "@/components/TryRules";
 import { canonicalJson } from "@/lib/descriptions";
 import { createMockPhoneHasher } from "@/lib/mock-services";
 import { MOCK_MEMBERS, createMockTreasuryApi } from "@/lib/mock-treasury";
@@ -70,6 +71,31 @@ describe("Home", () => {
     expect(screen.getAllByRole("alert")[0]!.textContent).toMatch(/Can't reach the network/);
     fireEvent.click(retry);
     expect((await screen.findByTestId("balance")).textContent).toBe("0.0000001 XLM");
+  });
+});
+
+describe("TryRules", () => {
+  it("shows the contract refusing, and reads the balance again", async () => {
+    const balance = vi.spyOn(api, "balance");
+    show(<TryRules />);
+    const go = await screen.findByRole("button", { name: "Try it", description: "Collect a payment members didn't approve" });
+    expect(screen.getByText(/^Proposal 2: Add GC7R…Y7IG as a member. Voting, with 2 of 4 voted.$/)).toBeTruthy();
+    fireEvent.click(go);
+    expect(await screen.findByText("Refused")).toBeTruthy();
+    expect(screen.getByText("Voting is still open. It can be carried out once voting ends.")).toBeTruthy();
+    expect(screen.getByText("execute on proposal 2 returned VotingNotEnded")).toBeTruthy();
+    expect(screen.getByText("In the treasury, read again after your try")).toBeTruthy();
+    expect(balance).toHaveBeenCalledTimes(2);
+  });
+
+  it("never claims a refusal it did not get", async () => {
+    api = { ...api, refusal: vi.fn().mockResolvedValueOnce(null).mockRejectedValueOnce(new Error("fetch failed")) };
+    show(<TryRules />);
+    fireEvent.click((await screen.findAllByRole("button", { name: "Try it" }))[0]!);
+    expect(await screen.findByText("The contract would allow this one right now.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Try it again" }));
+    expect(await screen.findByText(/Can't reach the network/)).toBeTruthy();
+    expect(screen.queryByText("Refused")).toBeNull();
   });
 });
 

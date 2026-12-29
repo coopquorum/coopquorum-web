@@ -41,6 +41,8 @@
 
   --text-figure: 2.5rem;
   --text-figure--line-height: 1.1;
+  --text-purse: clamp(3rem, 13vw, 6rem);
+  --text-purse--line-height: 1;
   --text-h1: 1.75rem;
   --text-h1--line-height: 1.2;
   --text-h2: 1.25rem;
@@ -103,6 +105,19 @@ body {
 .figures {
   font-family: var(--font-figure);
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The rubber stamp on a refused try: lands once, then stays. */
+.stamp {
+  rotate: -6deg;
+  animation: stamp 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes stamp {
+  from {
+    scale: 1.7;
+    filter: blur(3px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

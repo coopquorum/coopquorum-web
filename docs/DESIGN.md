@@ -50,6 +50,7 @@ At most two families, both self-hosted through `next/font`:
 | Token | Size / line height | Use |
 | --- | --- | --- |
 | `text-figure` | 2.5rem / 1.1 | The treasury balance |
+| `text-purse` | 3 to 6rem / 1 | The balance on `/try` only, where it is the thing being guarded |
 | `text-h1` | 1.75rem / 1.2 | Page titles |
 | `text-h2` | 1.25rem / 1.3 | Section titles |
 | `text-body` | 1rem / 1.5 | Body (16 px minimum on phones) |
@@ -68,6 +69,8 @@ At most two families, both self-hosted through `next/font`:
 - **Status** combines a word and a colour, never colour alone: "Voting" (`harvest`), "Passed" (`field`), "Rejected" (`clay`), "Executed", "Expired", "Cancelled" (`furrow`).
 - **The turnout bar** is a plain horizontal bar with a tick at the quorum, and the numbers are also written out as text.
 - **Buttons** say what happens: "Vote yes", "Pay 120 XLM to Kano Seeds", "Carry out this payment".
+
+- **The stamp** (`.stamp`) marks a refusal on `/try`: the word "Refused" in `clay`, tilted like a rubber stamp in a ledger. Nothing else in the app is tilted.
 
 ## References
 
