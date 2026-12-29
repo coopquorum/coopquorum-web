@@ -3,7 +3,7 @@
 // as the contract (SPEC.md) and the same error codes, so the screens behave as
 // they would against testnet. It is never used when the flag is off.
 
-import type { PaidEvent, Signer, TreasuryApi, TxResult, VotedEvent } from "./stellar";
+import type { Attempt, PaidEvent, Signer, TreasuryApi, TxResult, VotedEvent } from "./stellar";
 import { StellarError } from "./stellar";
 import {
   type Proposal,
@@ -217,6 +217,20 @@ export function createMockTreasuryApi(opts: MockOptions = {}): MockTreasuryApi {
     }
   }
 
+  /** Throws the contract's error unless `id` can be carried out now. */
+  function checkExecute(id: bigint): Proposal {
+    const p = get(id);
+    const st = statusOf(p);
+    if (st === "Executed") fail(E.AlreadyExecuted);
+    if (st === "Cancelled") fail(E.ProposalCancelled);
+    if (st === "Voting") fail(E.VotingNotEnded);
+    if (st === "Rejected") fail(E.NotPassed);
+    if (st === "Expired") fail(E.ProposalExpired);
+    if (now() < p.executableAt) fail(E.DelayNotElapsed);
+    checkKind(p.kind);
+    return p;
+  }
+
   return {
     advance: (secs) => {
       offset += secs;
@@ -234,6 +248,15 @@ export function createMockTreasuryApi(opts: MockOptions = {}): MockTreasuryApi {
     recentPayments: async () => [...s.payments].reverse(),
     votes: async (id) => s.votes.filter((v) => v.id === id),
     now: async () => now(),
+    refusal: async ({ call, id }: Attempt) => {
+      if (call === "vote") return E.NotMember;
+      try {
+        checkExecute(id);
+        return null;
+      } catch (e) {
+        return (e as StellarError).contractCode ?? null;
+      }
+    },
 
     payDues: (signer: Signer, amount: bigint) =>
       tx(() => {
@@ -289,15 +312,7 @@ export function createMockTreasuryApi(opts: MockOptions = {}): MockTreasuryApi {
       }),
     execute: (_signer, id) =>
       tx(() => {
-        const p = get(id);
-        const st = statusOf(p);
-        if (st === "Executed") fail(E.AlreadyExecuted);
-        if (st === "Cancelled") fail(E.ProposalCancelled);
-        if (st === "Voting") fail(E.VotingNotEnded);
-        if (st === "Rejected") fail(E.NotPassed);
-        if (st === "Expired") fail(E.ProposalExpired);
-        if (now() < p.executableAt) fail(E.DelayNotElapsed);
-        checkKind(p.kind);
+        const p = checkExecute(id);
         const k = p.kind;
         if (k.type === "Payment") {
           if (s.balance < k.amount) fail(E.InsufficientFunds);
