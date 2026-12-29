@@ -29,6 +29,7 @@ One deployment serves one treasury. A co-operative that wants its own deployment
 | Route | Screen | Needs a wallet |
 | --- | --- | --- |
 | `/` | Treasury overview | No (the dues card needs one) |
+| `/try` | Try to take the money | No |
 | `/proposals` | Proposals list | No |
 | `/proposals/new` | Create proposal | Yes, a member's |
 | `/proposal?id=N` | Proposal detail | Only to vote, cancel or execute |
@@ -44,6 +45,19 @@ The one job of the app's main screen is to show how much the co-op has and where
 - Members count, and the rules in plain words: "Proposals need N% of members to vote and M% of votes to be yes. Voting lasts D days; payments go out H hours after voting ends."
 - Recent payments: from `paid` events, newest first, with the recipient, the amount, a link to the proposal and the date.
 - A link to the proposals that are open for voting now.
+- Under the balance, a link to `/try`.
+
+### `/try`: Try to take the money
+
+Lets a visitor without a wallet see the contract enforce its rules. Each try is a simulation of a real call against the live treasury: nothing is signed or sent, and nothing changes.
+
+- The treasury balance, read again after every try.
+- Up to three tries, built from the treasury's own proposals (`lib/attempts.ts`). A try with no matching proposal is left out; with no proposals at all, the screen says so.
+  - **Unapproved:** `execute` on the newest proposal that is rejected, expired, cancelled or still voting.
+  - **Repeat:** `execute` on the newest proposal that has already been carried out.
+  - **Stranger:** `vote` on the newest proposal, from a throwaway account that is not a member.
+- The result shows whether the contract refused, its message from the table below, and the call with the error's name. If the contract would allow the call, the screen says that instead; it never assumes a refusal.
+- A link to the contract on stellar.expert (testnet and mainnet).
 
 ### `/proposals`: Proposals list
 
