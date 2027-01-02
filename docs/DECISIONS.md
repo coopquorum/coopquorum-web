@@ -9,6 +9,13 @@ Architecture and product decisions for this repo, newest first. Add an entry whe
 - Reason: Four new high-severity denial-of-service advisories (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525) cover `ws` 8 below 8.23.4 and 7 below 7.5.16.
 - Consequences: Drop the override when the wallet kit's dependencies move to a `viem` that ships a patched `ws`.
 
+## 2026-12-29: Visitors test the rules by simulation, on their own page
+
+- Status: accepted
+- Decision: `/try` simulates `execute` and `vote` against the live treasury from a throwaway account and shows the contract's own error. The tries are built from existing proposals.
+- Reason: A visitor without a wallet could read the treasury but not see its rules enforced. A simulation runs the real contract code, costs nothing and cannot change state. A separate page keeps the overview's one job, showing members the balance.
+- Consequences: The page depends on the treasury holding at least one proposal. A testnet reset needs a new demo treasury with a rejected and a carried-out proposal for all three tries to appear.
+
 ## 2026-12-29: axios pinned to 1.23.0 and es-toolkit to 1.53.1
 
 - Status: accepted

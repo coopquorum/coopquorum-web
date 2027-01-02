@@ -40,6 +40,17 @@ test("anyone can see the balance, the rules and where money went", async ({ page
   await expect(page.getByText("Connect your wallet to do this.")).toBeVisible();
 });
 
+test("a visitor without a wallet tries to break the rules and is refused", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Try to take it" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Try to take the money" })).toBeVisible();
+  for (let n = 1; n <= 3; n++) {
+    await page.getByRole("button", { name: "Try it", exact: true }).first().click();
+    await expect(page.getByText("Refused", { exact: true })).toHaveCount(n);
+  }
+  await expect(page.getByTestId("purse")).toHaveText("3,450 XLM");
+});
+
 test("a member pays dues", async ({ page }) => {
   await page.goto("/");
   await connectAs(page, "Member 2");

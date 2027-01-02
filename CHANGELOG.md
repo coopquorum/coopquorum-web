@@ -16,6 +16,7 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 - M2: `lib/stellar.ts` (`TreasuryApi`: views, writes through the member's wallet, event history with cursor paging), `lib/treasury.ts` (strict decoders, pass rule, expiry) and `lib/descriptions.ts` (canonical JSON, sha256, a store client that refuses mismatched text), checked against the testnet treasury.
 - M4: eight Wave issues (#6 to #13) with complexity labels; the README links the project threat model.
 - Live site on GitHub Pages (https://coopquorum.github.io/coopquorum-web/), deployed by `.github/workflows/pages.yml`.
+- `/try`, "Try to take the money": a visitor with no wallet asks the live contract to pay a rejected proposal, repeat a finished one, or take a stranger's vote, and sees it refuse. Each try is a simulation; nothing is signed or sent. Linked from the home page.
 
 ### Changed
 

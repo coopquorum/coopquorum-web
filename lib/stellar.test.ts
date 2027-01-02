@@ -57,6 +57,22 @@ describe("reads", () => {
     await expect(api({ simulateTransaction: none }).hasPhone(member.publicKey())).resolves.toBe(false);
   });
 
+  it("returns the code that refuses an attempt, or null when it is allowed", async () => {
+    const refused = vi.fn(async () => ({ error: "HostError: Error(Contract, #11)", latestLedger: 1 }));
+    await expect(api({ simulateTransaction: refused }).refusal({ call: "execute", id: 3n })).resolves.toBe(11);
+    const allowed = simulated(xdr.ScVal.scvVoid());
+    await expect(api({ simulateTransaction: allowed }).refusal({ call: "vote", id: 3n })).resolves.toBeNull();
+  });
+
+  it("does not report a network or unknown failure as a refusal", async () => {
+    const down = vi.fn(async () => {
+      throw new Error("ECONNREFUSED");
+    });
+    await expect(api({ simulateTransaction: down }).refusal({ call: "execute", id: 3n })).rejects.toThrow(/network/);
+    const trapped = vi.fn(async () => ({ error: "HostError: Error(WasmVm, InvalidAction)", latestLedger: 1 }));
+    await expect(api({ simulateTransaction: trapped }).refusal({ call: "execute", id: 3n })).rejects.toThrow(StellarError);
+  });
+
   it("requires a treasury id", () => {
     expect(() => createTreasuryApi({ ...config, treasuryId: undefined })).toThrow(StellarError);
   });

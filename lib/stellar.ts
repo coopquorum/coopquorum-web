@@ -59,6 +59,9 @@ export interface VotedEvent {
   viaSms: boolean;
 }
 
+/** A call to test against the contract's rules; see `TreasuryApi.refusal`. */
+export type Attempt = { call: "execute" | "vote"; id: bigint };
+
 export interface TxResult {
   hash: string;
   /** The contract function's return value, decoded with `scValToNative`. */
@@ -85,6 +88,12 @@ export interface TreasuryApi {
   votes(id: bigint, createdAt?: bigint): Promise<VotedEvent[]>;
   /** The ledger's current time, which is what the contract compares against. */
   now(): Promise<bigint>;
+  /**
+   * Simulates a call from a throwaway account that is not a member, and
+   * returns the contract error code that refuses it, or null if the contract
+   * would allow it. Nothing is signed or sent.
+   */
+  refusal(attempt: Attempt): Promise<number | null>;
 
   payDues(signer: Signer, amount: bigint): Promise<TxResult>;
   propose(signer: Signer, kind: ProposalKind, descriptionHash: string): Promise<bigint>;
@@ -296,6 +305,16 @@ export function createTreasuryApi(config: AppConfig, server?: rpc.Server): Treas
     now: async () => {
       const latest = await rpcServer.getLatestLedger();
       return /^\d+$/.test(latest.closeTime) ? BigInt(latest.closeTime) : BigInt(Math.floor(Date.now() / 1000));
+    },
+    refusal: async ({ call, id }) => {
+      const args = call === "vote" ? [addr(reader.accountId()), u64(id), xdr.ScVal.scvBool(true)] : [u64(id)];
+      try {
+        await read(call, ...args);
+        return null;
+      } catch (e) {
+        if (e instanceof StellarError && e.contractCode !== undefined) return e.contractCode;
+        throw e;
+      }
     },
     recentPayments: async () => {
       const evs = await events("paid", 1);
