@@ -23,4 +23,5 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ### Security
 
+- Pinned `axios` 1.23.0 (GHSA-6746-99mh-37fc, high) and `es-toolkit` 1.53.1 (GHSA-mc5p-3gj7-h877, high).
 - Pinned `ws` 8.23.1 inside `viem` for GHSA-37g9-w4hg-h9qr (high), reached only through the unused WalletConnect chain.
