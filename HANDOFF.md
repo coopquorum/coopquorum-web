@@ -2,7 +2,7 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-12-29
+Last updated: 2027-01-02
 
 ## Status
 
@@ -12,7 +12,7 @@ M0 to M4 are merged across the CoopQuorum repos: the roadmap in `docs/PROJECT_PL
 
 ## Done in the last session
 
-- 2026-12-29 `/try` page (branch `feat/try-the-rules`): visitors without a wallet test the contract's rules by simulation. Checked against the live testnet treasury: `NotPassed`, `AlreadyExecuted` and `NotMember`.
+- 2026-12-29 `/try` page: visitors without a wallet test the contract's rules by simulation. Checked against the live testnet treasury: `NotPassed`, `AlreadyExecuted` and `NotMember`.
 - 2026-12-07 design audit with the Impeccable, Unslop, Taste, Hallmark and Vercel Web Interface Guidelines skills (installed in `~/.claude/skills`). Kept the ledger-book look (refinement, not redesign). Fixed: skip link, palette focus ring and selection, `color-scheme` for dark mode, balanced headings and paragraphs, two-row phone header. The detector's only remaining note, the cream background, is the deliberate palette in `docs/DESIGN.md`.
 - Issues: SMS votes cast in a member's name (#6), rule changes shown as old and new values (#7), server-rendered public data for the Lighthouse budget (#8), Lighthouse CI (#9), axe checks in e2e (#10), CSV export (#11), French and locale loading (#12), paging the proposals list (#13).
 - README links the threat model.
@@ -23,7 +23,7 @@ M0 to M4 are merged across the CoopQuorum repos: the roadmap in `docs/PROJECT_PL
 
 ## Next step
 
-Repo upkeep, spread out so the history grows steadily: security checks (Dependabot, dependency review, ClamAV scan) were added on 2026-12-17. Week of 2026-12-21: add a release workflow and tag `v0.1.0` (branch `chore/release-workflow`). Week of 2026-12-28: add `roadmap.md` (branch `docs/roadmap`). The release branch is prepared locally; before tagging, rename `## [Unreleased]` in CHANGELOG.md to `## [0.1.0] - <date>`, because the release workflow takes its notes from that section. The roadmap is written that week from the open issues.
+`v0.1.0` is the first release: the `release.yml` workflow publishes it, with notes from CHANGELOG.md, when the tag is pushed. For the next release, move the `## [Unreleased]` notes in CHANGELOG.md under `## [x.y.z] - <date>`, merge, then tag `main`. Next: add `docs/roadmap.md` from the open issues.
 
 Launch (Part B of `docs/standards/11-wave-launch.md`) is done as of 2026-12-06:
 
