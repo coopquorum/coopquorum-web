@@ -2,6 +2,13 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2027-01-02: ws raised to 8.23.4 and 7.5.16
+
+- Status: accepted (raises the version in "viem's ws pinned to 8.23.1" below)
+- Decision: The `viem` override of `ws` moves from 8.23.1 to 8.23.4, and the lock file takes 8.23.4 and 7.5.16 for the other copies, which their ranges already allow.
+- Reason: Four new high-severity denial-of-service advisories (GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525) cover `ws` 8 below 8.23.4 and 7 below 7.5.16.
+- Consequences: Drop the override when the wallet kit's dependencies move to a `viem` that ships a patched `ws`.
+
 ## 2026-12-29: axios pinned to 1.23.0 and es-toolkit to 1.53.1
 
 - Status: accepted
