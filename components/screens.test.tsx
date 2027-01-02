@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
 import { MemberList } from "@/components/MemberList";
@@ -85,7 +85,7 @@ describe("TryRules", () => {
     expect(screen.getByText("Voting is still open. It can be carried out once voting ends.")).toBeTruthy();
     expect(screen.getByText("execute on proposal 2 returned VotingNotEnded")).toBeTruthy();
     expect(screen.getByText("In the treasury, read again after your try")).toBeTruthy();
-    expect(balance).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(balance).toHaveBeenCalledTimes(2));
   });
 
   it("never claims a refusal it did not get", async () => {
