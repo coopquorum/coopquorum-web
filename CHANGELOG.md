@@ -2,7 +2,7 @@
 
 All notable changes to this repo are recorded here. The format follows Keep a Changelog.
 
-## [Unreleased]
+## [0.1.0] - 2027-01-02
 
 ### Added
 
@@ -24,6 +24,5 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ### Security
 
-- Raised `ws` to 8.23.4 and 7.5.16 for four high-severity advisories (GHSA-25qv-j4h4-x525 and three more).
+- Raised `ws` to 8.23.4 and 7.5.16 for five high-severity advisories (GHSA-25qv-j4h4-x525, GHSA-37g9-w4hg-h9qr and three more), reached only through the unused WalletConnect chain.
 - Pinned `axios` 1.23.0 (GHSA-6746-99mh-37fc, high) and `es-toolkit` 1.53.1 (GHSA-mc5p-3gj7-h877, high).
-- Pinned `ws` 8.23.1 inside `viem` for GHSA-37g9-w4hg-h9qr (high), reached only through the unused WalletConnect chain.
